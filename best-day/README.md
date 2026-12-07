@@ -72,8 +72,8 @@
 
 #### 方式二：从源码克隆安装
 ```bash
-git clone https://github.com/s2kzne/best-day-antigravity-plugin.git
-cd best-day-antigravity-plugin
+git clone https://github.com/s2kzne/best-day-plugin.git
+cd best-day-plugin
 bash install.sh --target all
 ```
 
@@ -123,8 +123,8 @@ bash install.sh --target all
 
 1. Download and extract `best-day-plugin-v1.1.0.zip` from **Releases** (or clone this repo):
    ```bash
-   git clone https://github.com/s2kzne/best-day-antigravity-plugin.git
-   cd best-day-antigravity-plugin
+   git clone https://github.com/s2kzne/best-day-plugin.git
+   cd best-day-plugin
    ```
 2. Run the installer for your harness:
    ```bash

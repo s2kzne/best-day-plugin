@@ -5,8 +5,8 @@
   "author": {
     "name": "Best Day Contributors"
   },
-  "homepage": "https://github.com/s2kzne/best-day-antigravity-plugin",
-  "repository": "https://github.com/s2kzne/best-day-antigravity-plugin",
+  "homepage": "https://github.com/s2kzne/best-day-plugin",
+  "repository": "https://github.com/s2kzne/best-day-plugin",
   "license": "MIT",
   "skills": "./best-day/skills"
 }
