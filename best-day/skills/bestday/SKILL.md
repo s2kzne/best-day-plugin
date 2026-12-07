@@ -1,42 +1,29 @@
 ---
 name: bestday
-description: 智能整理对话回复存入 Best Day 备忘，或根据用户勾选导入的 Best Day 待办计划安排与回写工作步骤。当用户要求把内容记入 Best Day 备忘、打开 Best Day 面板、或导入 Best Day 待办安排工作时激活。
+description: 智能整理对话回复存入 Best Day 备忘/灵感，原地精修识图语音草稿，将灵感孵化为项目计划，或根据用户勾选导入的待办安排工作、回写进度与润色日报周报。
 ---
 
-# Best Day 备忘整理与待办工作编排指南
+# Best Day 备忘整理与待办工作编排指南 (v1.2.0)
 
-本技能配合 `best-day` 插件的纯本地 MCP 服务（`best-day_bestday`）运行，严格遵守**最小权限与用户隐私优先**原则。
+本技能配合 `best-day` 纯本地 MCP 服务运行，严格遵守**最小权限与用户隐私优先**原则。
 
-## 一、 隐私与安全红线（必须严格遵守）
+## 一、 隐私与安全红线
 
-1. **禁止越权读取私人待办文件**：严禁通过 `read_file` 或 `run_command` 直接读取 `~/Library/Application Support/BestDay/store.json` 全量数据。模型只能处理**用户在右侧面板主动勾选并发送过来的特定待办条目**。
-2. **非破坏性更新**：回写待办进展时，只能调用 `bestday_update_progress` 在原有备忘末尾追加记录或勾选已完成子步骤，绝不覆盖用户原有备忘，且默认不将主待办设为已完成（`markCompleted: false`），除非用户明确指示直接打钩完成。
-
----
-
-## 二、 场景 1：将回复内容智能整理记入备忘（`bestday_save_memo`）
-
-当用户在右侧面板点击「智能整理上一条回复 → 存入备忘」，或在对话中说“把刚才的方案/结论记入备忘”时：
-
-1. **高信噪比提炼原则**：
-   - `title`：浓缩为 8～22 字的清晰结论或行动标题（不要用“模型回复总结”这种泛化标题）。
-   - `notes`：剔除对话中的客套话、冗余过渡和试错过程，只保留**核心结论、关键参数/命令、文件链接或决策依据**，使用简洁的 Markdown 分点排版。
-   - `checklist`：如果内容包含具体落地动作（且用户未要求纯备忘），提炼为 2～7 条以**动词开头**的可执行短句（例如 `"修改 nginx.conf 超时参数"`、`"补充边界单元测试"`）。
-2. **调用 `bestday_save_memo`** 完成入库，并用一句话简短告知已存入哪个列表（如收件箱或今天）。
+1. **禁止越权读取私人待办文件**：严禁通过 `read_file` 或 `run_command` 直接读取 `~/Library/Application Support/BestDay/store.json` 全量数据。模型只能处理**用户主动勾选并发送过来的特定条目**。
+2. **非破坏性默认策略**：日常回写进展时使用 `appendNotes`（绝不覆盖原有备忘），且默认保持 `markCompleted: false`（留给用户最终验收）；仅当用户明确点击「精修草稿」时才使用 `refineTitle` / `refineNotes` 原地清洗 OCR 或语音速记草稿。
 
 ---
 
-## 三、 场景 2：接收导入的待办并安排工作
+## 二、 4 大高频互动场景
 
-当用户从 Best Day 面板勾选导入 1～N 条待办（带有 `todoId`、标题、备忘背景与子步骤清单）让你安排工作时：
-
-1. **优先级排序与工作拆解**：
-   - 优先处理带有 **「今日聚焦」** 或 **近期截止日期（DDL）** 的事项。
-   - 仔细阅读每条待办附带的 `备忘背景` 与未勾选的 `子步骤清单`。
-   - 如果需求存在关键歧义，先向用户简短确认；若目标清晰，立即使用 `update_steps` 建立结构化执行步骤并开始工作。
-2. **阶段性进度回写（`bestday_update_progress`）**：
-   - 当你完成了某条待办下的子步骤或产出了具体文件/代码后，调用 `bestday_update_progress`：
-     - 传入对应的 `todoId`；
-     - 在 `completedChecklistTitles` 中填入已完成的子步骤标题；
-     - 在 `appendNotes` 中简短记录本次执行摘要与相关产出物路径；
-     - 保持 `markCompleted: false`，把主待办的最终完成权留给用户验收。
+1. **回复整理存入 / 追加备忘（`bestday_save_memo` / `bestday_update_progress`）**
+   - 提炼高信噪比 `title`（8～22 字）、结构化 Markdown `notes`、动词开头的 `checklist`。
+   - 若内容包含具体排期、截止日期（DDL）或周期规律，一并写入 `scheduledDate`、`deadline`（`YYYY-MM-DD`）或 `recurrence`（`daily`/`weekly`/`biweekly`/`monthly`/`yearly`）。
+   - 头脑风暴类构想可存入 `schedule: "someday"`（即 **💡 灵感 Ideas**）；连续讨论同一任务时，直接调用 `bestday_update_progress(todoId, appendNotes)` 追加到原待办。
+2. **识图 / 语音速记草稿原地精修（`bestday_update_progress`）**
+   - 收到用户导入的粗糙 OCR 截屏或语音转写草稿时，纠错去噪、提炼清晰标题与要点，拆出 `addChecklist` 与隐含 DDL，通过 `refineTitle` / `refineNotes` 原地升级。
+3. **灵感孵化为项目计划（`bestday_create_project_plan`）**
+   - 收到用户从「💡 灵感」导入的条目时，按阶段拆解为 `1 个 Project + 多个 Heading 分组 + 带排期与 Checklist 的 TodoItem`，并传入 `sourceIdeaTodoId` 自动归档原灵感。
+4. **导入待办排程执行 & 日志润色周报**
+   - 按 `今日聚焦 > 近期 DDL > 普通待办` 排定执行步骤（`update_steps`）；若含「等待回复/跟进」标签可主动起草跟进文案；每完成子项用 `bestday_update_progress` 勾选并追加产出记录。
+   - 若用户从「📗 日志」勾选已完成项，提炼核心产出与推进结果，输出结构化工作日报/周报。

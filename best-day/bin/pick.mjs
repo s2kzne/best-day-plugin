@@ -52,6 +52,7 @@ const openTodos = (store.todos || [])
   .filter((t) => {
     if (filterArg === "all") return true;
     if (filterArg === "inbox") return t.schedule === "inbox" && !t.projectId;
+    if (filterArg === "ideas" || filterArg === "someday") return t.schedule === "someday";
     return isToday(t);
   })
   .sort((a, b) => {

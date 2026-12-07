@@ -51,7 +51,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px 10px;
+      padding: 10px 12px 9px;
       border-bottom: 1px solid var(--border-primary);
       flex-shrink: 0;
     }
@@ -61,97 +61,89 @@
       align-items: center;
       gap: 7px;
       font-weight: 650;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .brand-icon {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 6px;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
     }
 
     .privacy-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
+      gap: 3px;
+      font-size: 10.5px;
       color: var(--text-secondary);
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       font-weight: 500;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 5px; }
 
     .icon-btn {
       background: transparent;
       border: 1px solid var(--border-primary);
       color: var(--text-secondary);
       border-radius: 7px;
-      height: 26px;
-      min-width: 26px;
+      height: 25px;
+      min-width: 25px;
       padding: 0 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11.5px;
+      font-size: 11px;
       font-family: inherit;
-      transition: all 0.15s ease;
     }
 
-    .icon-btn:hover {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-    }
+    .icon-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
 
     .capture-card {
-      margin: 10px 12px 8px;
-      padding: 11px 12px;
+      margin: 9px 11px 7px;
+      padding: 10px 11px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-primary);
-      border-radius: 11px;
+      border-radius: 10px;
       flex-shrink: 0;
-    }
-
-    .capture-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 8px;
     }
 
     .capture-controls {
       display: flex;
       gap: 6px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 7px;
     }
 
     .select-sm {
       flex: 1;
-      min-width: 105px;
+      min-width: 96px;
       background: var(--bg-primary);
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
       border-radius: 7px;
-      padding: 4px 7px;
-      font-size: 12px;
+      padding: 4px 6px;
+      font-size: 11.5px;
       font-family: inherit;
       outline: none;
+    }
+
+    .capture-row-opts {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      gap: 6px;
     }
 
     .check-opt {
@@ -162,7 +154,6 @@
       color: var(--text-secondary);
       cursor: pointer;
       user-select: none;
-      margin-bottom: 8px;
     }
 
     .btn-capture {
@@ -172,29 +163,28 @@
       border: none;
       border-radius: 8px;
       padding: 7px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-capture:hover { opacity: 0.92; }
     .btn-capture:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .toolbar {
-      padding: 4px 12px 8px;
+      padding: 2px 11px 8px;
       border-bottom: 1px solid var(--border-primary);
       flex-shrink: 0;
     }
 
     .tabs {
-      display: flex;
-      gap: 4px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       background: var(--bg-secondary);
       padding: 3px;
       border-radius: 8px;
@@ -202,18 +192,18 @@
     }
 
     .tab {
-      flex: 1;
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 550;
       font-family: inherit;
-      padding: 4px 4px;
+      padding: 4px 2px;
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.14s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab.active {
@@ -222,7 +212,7 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
     }
 
-    .quick-row { display: flex; gap: 6px; }
+    .search-quick-row { display: flex; gap: 5px; }
 
     .input-sm {
       flex: 1;
@@ -230,27 +220,25 @@
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
       border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 12px;
+      padding: 4.5px 8px;
+      font-size: 11.5px;
       font-family: inherit;
       outline: none;
     }
 
-    .input-sm:focus {
-      border-color: var(--accent);
-      background: var(--bg-primary);
-    }
+    .input-sm:focus { border-color: var(--accent); background: var(--bg-primary); }
 
     .btn-sm {
       background: var(--bg-secondary);
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
       border-radius: 7px;
-      padding: 0 10px;
-      font-size: 12px;
+      padding: 0 9px;
+      font-size: 11.5px;
       font-weight: 550;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-sm:hover { background: var(--bg-tertiary); }
@@ -258,13 +246,13 @@
     .list-wrap {
       flex: 1;
       overflow-y: auto;
-      padding: 8px 12px 14px;
+      padding: 7px 11px 14px;
     }
 
     .section-hint {
       font-size: 11px;
       color: var(--text-tertiary);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -285,7 +273,7 @@
       border: 1px solid var(--border-primary);
       background: var(--bg-primary);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7.5px 9.5px;
       margin-bottom: 6px;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
@@ -295,33 +283,20 @@
       background: var(--accent-soft);
     }
 
-    .todo-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .todo-main { display: flex; align-items: flex-start; gap: 7.5px; }
 
     .pick-box {
       margin-top: 2px;
-      width: 15px;
-      height: 15px;
+      width: 14.5px;
+      height: 14.5px;
       accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .todo-body {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
+    .todo-body { flex: 1; min-width: 0; cursor: pointer; }
 
-    .todo-title-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .todo-title-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .todo-title {
       font-size: 12.5px;
@@ -330,33 +305,34 @@
       word-break: break-word;
     }
 
+    .todo-title.done-text {
+      color: var(--text-secondary);
+    }
+
     .badge {
-      font-size: 10.5px;
-      padding: 1px 6px;
+      font-size: 10px;
+      padding: 1px 5.5px;
       border-radius: 999px;
       background: var(--bg-tertiary);
       color: var(--text-secondary);
       font-weight: 500;
     }
 
-    .badge.focus {
-      background: rgba(245, 158, 11, 0.16);
-      color: #d97706;
-    }
+    .badge.focus { background: rgba(245, 158, 11, 0.16); color: #d97706; }
 
     .todo-meta {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 3px;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-tertiary);
       flex-wrap: wrap;
     }
 
     .todo-detail {
-      margin-top: 7px;
-      padding-top: 7px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border-primary);
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -368,23 +344,13 @@
       background: var(--bg-secondary);
       padding: 6px 8px;
       border-radius: 6px;
-      margin-bottom: 6px;
-      max-height: 130px;
+      margin-bottom: 5px;
+      max-height: 120px;
       overflow-y: auto;
     }
 
-    .sub-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 0;
-      cursor: pointer;
-    }
-
-    .sub-item.done span {
-      text-decoration: line-through;
-      color: var(--text-tertiary);
-    }
+    .sub-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+    .sub-item.done span { text-decoration: line-through; color: var(--text-tertiary); }
 
     .complete-btn {
       background: transparent;
@@ -397,14 +363,11 @@
       flex-shrink: 0;
     }
 
-    .complete-btn:hover {
-      color: var(--success);
-      border-color: var(--success);
-    }
+    .complete-btn:hover { color: var(--success); border-color: var(--success); }
 
     .empty-state {
       text-align: center;
-      padding: 28px 14px;
+      padding: 26px 14px;
       color: var(--text-tertiary);
       font-size: 12px;
     }
@@ -412,7 +375,7 @@
     .dispatch-bar {
       border-top: 1px solid var(--border-primary);
       background: var(--bg-secondary);
-      padding: 10px 12px;
+      padding: 9px 11px;
       flex-shrink: 0;
     }
 
@@ -420,12 +383,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
-    .dispatch-btns { display: flex; gap: 7px; }
+    .dispatch-btns { display: flex; gap: 6px; }
 
     .btn-outline {
       flex: 1;
@@ -433,33 +396,35 @@
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
       border-radius: 8px;
-      padding: 7px 8px;
-      font-size: 12px;
+      padding: 6.5px 6px;
+      font-size: 11.5px;
       font-weight: 550;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-outline:hover { background: var(--bg-tertiary); }
 
     .btn-primary {
-      flex: 1.35;
+      flex: 1.25;
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 6.5px 8px;
+      font-size: 11.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-primary:hover { opacity: 0.92; }
 
     .toast {
       position: fixed;
-      bottom: 64px;
+      bottom: 62px;
       left: 50%;
       transform: translateX(-50%);
       background: #1f2937;
@@ -491,44 +456,47 @@
     </div>
   </div>
 
+  <!-- Adaptive Top Capture Card -->
   <div class="capture-card">
-    <div class="capture-title" id="captureHeading">📝 将模型回复记入备忘</div>
-    <div class="capture-controls">
+    <div class="capture-controls" id="newCaptureControls">
       <select id="captureSchedule" class="select-sm"></select>
       <select id="captureProject" class="select-sm"></select>
     </div>
-    <label class="check-opt">
-      <input type="checkbox" id="captureChecklist" checked />
-      <span id="checklistOptLabel">同时从回复中提炼可执行子步骤 (Checklist)</span>
-    </label>
-    <button id="captureBtn" class="btn-capture">
-      ✨ 智能整理上一条回复 → 存入备忘
-    </button>
+    <div class="capture-row-opts">
+      <label class="check-opt">
+        <input type="checkbox" id="captureChecklist" checked />
+        <span id="checklistOptLabel"></span>
+      </label>
+      <button id="toggleAppendMode" class="link-btn" style="display:none;"></button>
+    </div>
+    <button id="captureBtn" class="btn-capture"></button>
   </div>
 
+  <!-- 5 Tabs + Local Search / Quick Add -->
   <div class="toolbar">
     <div class="tabs">
       <button class="tab active" data-tab="today" id="tabToday"></button>
       <button class="tab" data-tab="inbox" id="tabInbox"></button>
+      <button class="tab" data-tab="ideas" id="tabIdeas"></button>
       <button class="tab" data-tab="upcoming" id="tabUpcoming"></button>
-      <button class="tab" data-tab="all" id="tabAll"></button>
+      <button class="tab" data-tab="logbook" id="tabLogbook"></button>
     </div>
-    <div class="quick-row">
-      <input id="quickInput" class="input-sm" type="text" />
+    <div class="search-quick-row">
+      <input id="filterInput" class="input-sm" type="text" />
       <button id="quickAddBtn" class="btn-sm"></button>
     </div>
   </div>
 
+  <!-- Local To-Do List -->
   <div class="list-wrap">
     <div class="section-hint">
       <span id="selectionHint"></span>
       <button id="clearSelBtn" class="link-btn" style="display:none;"></button>
     </div>
-    <div id="todoList">
-      <div class="empty-state">...</div>
-    </div>
+    <div id="todoList"><div class="empty-state">...</div></div>
   </div>
 
+  <!-- Contextual Bottom Dispatch Bar -->
   <div class="dispatch-bar" id="dispatchBar" style="display:none;">
     <div class="dispatch-info">
       <span id="selectedCountLabel"></span>
@@ -536,6 +504,7 @@
     </div>
     <div class="dispatch-btns">
       <button id="attachBtn" class="btn-outline"></button>
+      <button id="smartBtn" class="btn-outline"></button>
       <button id="planBtn" class="btn-primary"></button>
     </div>
   </div>
@@ -548,37 +517,45 @@
         privacyBadge: "🔒 纯本地隐私",
         privacyTip: "所有待办仅在本地面板渲染；未勾选条目模型不可见",
         langToggle: "EN",
-        captureHeading: "📝 将模型回复记入备忘",
-        schedInbox: "📥 存入收件箱",
-        schedToday: "☀️ 存入今天",
-        schedEvening: "🌙 存入今晚",
-        schedAnytime: "⚡️ 存入随时",
+        schedInbox: "📥 收件箱",
+        schedToday: "☀️ 今天",
+        schedEvening: "🌙 今晚",
+        schedIdeas: "💡 灵感",
+        schedAnytime: "⚡️ 随时",
         noProject: "不指定项目",
-        checklistOpt: "同时提炼可执行子步骤 (Checklist)",
-        captureBtn: "✨ 智能整理上一条回复 → 存入备忘",
-        tabToday: "☀️ 今天",
-        tabInbox: "📥 收件箱",
-        tabUpcoming: "🗓️ 计划",
-        tabAll: "🗂️ 全部",
-        quickPlaceholder: "快速新建本地待办（不经过 AI）...",
-        quickAdd: "添加",
-        selectionHint: "勾选待办交由 Agent 安排工作（未勾选项模型不可见）",
-        clearSel: "清空勾选",
-        emptyList: "当前列表暂无未完成待办",
-        focusBadge: "★ 今日聚焦",
-        hasMemo: "📝 含备忘",
-        duePrefix: "🚩 截止 ",
+        checklistOpt: "同时提炼子步骤 / DDL",
+        captureNew: "✨ 整理上一条回复 → 存入 Best Day",
+        captureAppend: (title) => `➕ 将上一条回复追加到「${title}」`,
+        switchToNew: "改为新建",
+        switchToAppend: "改为追加",
+        tabToday: "☀️今天",
+        tabInbox: "📥收件",
+        tabIdeas: "💡灵感",
+        tabUpcoming: "🗓️计划",
+        tabLogbook: "📗日志",
+        filterPlaceholder: "本地搜索或直接新建待办...",
+        quickAdd: "+ 新建",
+        selectionHint: "勾选待办交由 Agent 互动（未勾选项模型不可见）",
+        logbookHint: "勾选近期已完成项，一键让 Agent 润色日报 / 周报",
+        clearSel: "清空",
+        emptyList: "当前列表暂无条目",
+        focusBadge: "★聚焦",
+        hasMemo: "📝备忘",
+        duePrefix: "🚩",
         doneBtn: "完成",
-        selectedCount: (n) => `已勾选 ${n} 项待办`,
+        selectedCount: (n) => `已选 ${n} 项`,
         onlySelected: "仅发送所选条目",
-        attachBtn: "📎 挂载到输入框",
-        planBtn: "🚀 让 Agent 安排工作",
-        toastRefreshed: "已刷新本地 Best Day 数据",
-        toastAdded: "已添加到本地 Best Day",
-        toastCompleted: "已在 Best Day 中标记完成",
-        toastCapturing: "已请求 Agent 智能整理并存入备忘",
-        toastAttached: (n) => `已将 ${n} 项待办挂载至输入框`,
-        toastDispatched: "已交由 Agent 安排工作",
+        attachBtn: "📎 挂载",
+        refineBtn: "🪄 精修草稿",
+        incubateBtn: "🌱 孵化项目",
+        planBtn: "🚀 安排工作",
+        reportBtn: "📊 润色日报/周报",
+        toastRefreshed: "已刷新本地数据",
+        toastAdded: "已新建本地待办",
+        toastCompleted: "已在 Best Day 标记完成",
+        toastCapturing: "已请求 Agent 智能整理存入",
+        toastAttached: (n) => `已挂载 ${n} 项到输入框`,
+        toastDispatched: "已发送给 Agent 处理",
         errLoad: "读取本地存储失败：",
         errSend: "发送失败：",
       },
@@ -586,37 +563,45 @@
         privacyBadge: "🔒 Local & Private",
         privacyTip: "Tasks stay local in this panel; unselected tasks are invisible to the AI model.",
         langToggle: "中文",
-        captureHeading: "📝 Save Model Reply as Memo",
-        schedInbox: "📥 Save to Inbox",
-        schedToday: "☀️ Save to Today",
-        schedEvening: "🌙 Save to This Evening",
-        schedAnytime: "⚡️ Save to Anytime",
+        schedInbox: "📥 Inbox",
+        schedToday: "☀️ Today",
+        schedEvening: "🌙 Evening",
+        schedIdeas: "💡 Ideas",
+        schedAnytime: "⚡️ Anytime",
         noProject: "No Project",
-        checklistOpt: "Also extract actionable Checklist items",
-        captureBtn: "✨ Summarize Last Reply → Best Day",
-        tabToday: "☀️ Today",
-        tabInbox: "📥 Inbox",
-        tabUpcoming: "🗓️ Upcoming",
-        tabAll: "🗂️ All",
-        quickPlaceholder: "Quick add local to-do (no AI)...",
-        quickAdd: "Add",
-        selectionHint: "Select to-dos for Agent planning (unselected items stay private)",
+        checklistOpt: "Extract checklist & DDL",
+        captureNew: "✨ Summarize Last Reply → Best Day",
+        captureAppend: (title) => `➕ Append Last Reply to "${title}"`,
+        switchToNew: "New instead",
+        switchToAppend: "Append instead",
+        tabToday: "☀️Today",
+        tabInbox: "📥Inbox",
+        tabIdeas: "💡Ideas",
+        tabUpcoming: "🗓️Plan",
+        tabLogbook: "📗Log",
+        filterPlaceholder: "Search locally or type to quick-add...",
+        quickAdd: "+ Add",
+        selectionHint: "Select items for Agent (unselected stay private)",
+        logbookHint: "Select completed items to polish into a daily/weekly report",
         clearSel: "Clear",
-        emptyList: "No open to-dos in this view",
-        focusBadge: "★ Daily Focus",
-        hasMemo: "📝 Memo",
-        duePrefix: "🚩 Due ",
+        emptyList: "No items in this view",
+        focusBadge: "★Focus",
+        hasMemo: "📝Memo",
+        duePrefix: "🚩",
         doneBtn: "Done",
-        selectedCount: (n) => `${n} to-do${n > 1 ? "s" : ""} selected`,
-        onlySelected: "Only selected items are shared",
-        attachBtn: "📎 Attach Context",
-        planBtn: "🚀 Plan & Run with Agent",
+        selectedCount: (n) => `${n} selected`,
+        onlySelected: "Only selected shared",
+        attachBtn: "📎 Attach",
+        refineBtn: "🪄 Refine Draft",
+        incubateBtn: "🌱 Incubate",
+        planBtn: "🚀 Plan & Run",
+        reportBtn: "📊 Polish Report",
         toastRefreshed: "Refreshed local Best Day data",
-        toastAdded: "Added to local Best Day",
+        toastAdded: "Added local to-do",
         toastCompleted: "Marked completed in Best Day",
-        toastCapturing: "Asked Agent to summarize & save memo",
-        toastAttached: (n) => `Attached ${n} item${n > 1 ? "s" : ""} to prompt`,
-        toastDispatched: "Sent to Agent for planning",
+        toastCapturing: "Asked Agent to summarize & save",
+        toastAttached: (n) => `Attached ${n} item(s) to prompt`,
+        toastDispatched: "Sent to Agent",
         errLoad: "Failed to read local store: ",
         errSend: "Failed to send: ",
       },
@@ -629,9 +614,12 @@
     let appState = {
       lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en",
       todos: [],
+      logbook: [],
       projects: [],
-      counts: { today: 0, inbox: 0, upcoming: 0, all: 0 },
+      counts: { today: 0, inbox: 0, ideas: 0, upcoming: 0, logbook: 0 },
       activeTab: "today",
+      filterQuery: "",
+      forceNewCapture: false,
       selectedIds: new Set(),
       expandedIds: new Set(),
     };
@@ -642,10 +630,7 @@
       return typeof val === "function" ? val(...args) : val || key;
     }
 
-    function postToHost(payload) {
-      window.parent.postMessage(payload, "*");
-    }
-
+    function postToHost(payload) { window.parent.postMessage(payload, "*"); }
     function rpcRequest(method, params = {}) {
       const id = nextRpcId++;
       return new Promise((resolve, reject) => {
@@ -653,25 +638,20 @@
         postToHost({ jsonrpc: "2.0", id, method, params });
       });
     }
-
     function rpcNotify(method, params = {}) {
       postToHost({ jsonrpc: "2.0", method, params });
     }
 
     function applyHostContext(ctx) {
       if (!ctx) return;
-      if (ctx.theme) {
-        document.documentElement.dataset.theme = ctx.theme;
-      }
+      if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
       if (ctx.locale && !appState._userToggledLang) {
         appState.lang = String(ctx.locale).toLowerCase().startsWith("zh") ? "zh" : "en";
       }
       const vars = ctx.styles && ctx.styles.variables;
       if (vars && typeof vars === "object") {
-        for (const [key, val] of Object.entries(vars)) {
-          if (typeof val === "string") {
-            document.documentElement.style.setProperty(key, val);
-          }
+        for (const [k, v] of Object.entries(vars)) {
+          if (typeof v === "string") document.documentElement.style.setProperty(k, v);
         }
       }
     }
@@ -679,30 +659,18 @@
     window.addEventListener("message", (event) => {
       const msg = event.data;
       if (!msg || msg.jsonrpc !== "2.0") return;
-
       if (msg.id !== undefined && rpcPending.has(msg.id)) {
         const { resolve, reject } = rpcPending.get(msg.id);
         rpcPending.delete(msg.id);
-        if (msg.error) {
-          reject(new Error(msg.error.message || "RPC Error"));
-        } else {
-          resolve(msg.result);
-        }
+        if (msg.error) reject(new Error(msg.error.message || "RPC Error"));
+        else resolve(msg.result);
         return;
       }
-
-      if (msg.method === "ping" && msg.id !== undefined) {
+      if ((msg.method === "ping" || msg.method === "ui/resource-teardown") && msg.id !== undefined) {
         postToHost({ jsonrpc: "2.0", id: msg.id, result: {} });
         return;
       }
-      if (msg.method === "ui/resource-teardown" && msg.id !== undefined) {
-        postToHost({ jsonrpc: "2.0", id: msg.id, result: {} });
-        return;
-      }
-      if (
-        msg.method === "ui/notifications/host-context-changed" ||
-        msg.method === "ui/host-context-changed"
-      ) {
+      if (msg.method === "ui/notifications/host-context-changed" || msg.method === "ui/host-context-changed") {
         applyHostContext(msg.params);
         renderAll();
         return;
@@ -730,14 +698,17 @@
         const data = await callAppTool("app_get_state", {});
         if (!data) return;
         appState.todos = data.todos || [];
+        appState.logbook = data.logbook || [];
         appState.projects = data.projects || [];
-        appState.counts = data.counts || { today: 0, inbox: 0, upcoming: 0, all: 0 };
+        appState.counts = data.counts || appState.counts;
 
-        const validIds = new Set(appState.todos.map((item) => item.id));
+        const validIds = new Set([
+          ...appState.todos.map((x) => x.id),
+          ...appState.logbook.map((x) => x.id),
+        ]);
         for (const id of Array.from(appState.selectedIds)) {
           if (!validIds.has(id)) appState.selectedIds.delete(id);
         }
-
         renderAll();
       } catch (err) {
         document.getElementById("todoList").innerHTML =
@@ -757,32 +728,66 @@
       if (!iso) return "";
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return "";
-      if (appState.lang === "zh") {
-        return `${d.getMonth() + 1}月${d.getDate()}日`;
-      }
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      return appState.lang === "zh"
+        ? `${d.getMonth() + 1}/${d.getDate()}`
+        : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function getAllVisiblePool() {
+      return appState.activeTab === "logbook" ? appState.logbook : appState.todos;
     }
 
     function filteredTodos() {
-      switch (appState.activeTab) {
-        case "today":
-          return appState.todos.filter((item) => item.isToday);
-        case "inbox":
-          return appState.todos.filter((item) => item.schedule === "inbox" && !item.projectId);
-        case "upcoming":
-          return appState.todos.filter((item) => item.isUpcoming);
-        default:
-          return appState.todos;
+      let list;
+      if (appState.activeTab === "logbook") {
+        list = appState.logbook;
+      } else if (appState.activeTab === "today") {
+        list = appState.todos.filter((x) => x.isToday);
+      } else if (appState.activeTab === "inbox") {
+        list = appState.todos.filter((x) => x.schedule === "inbox" && !x.projectId);
+      } else if (appState.activeTab === "ideas") {
+        list = appState.todos.filter((x) => x.isIdea);
+      } else {
+        list = appState.todos.filter((x) => x.isUpcoming);
       }
+
+      const q = appState.filterQuery.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter((item) => {
+        const hay = [
+          item.title,
+          item.projectTitle || "",
+          ...(item.tags || []),
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function getSingleSelectedOpenTodo() {
+      if (appState.activeTab === "logbook" || appState.selectedIds.size !== 1) return null;
+      const [id] = Array.from(appState.selectedIds);
+      return appState.todos.find((x) => x.id === id) || null;
     }
 
     function renderAll() {
       document.getElementById("privacyBadge").textContent = t("privacyBadge");
       document.getElementById("privacyBadge").title = t("privacyTip");
       document.getElementById("langBtn").textContent = t("langToggle");
-      document.getElementById("captureHeading").textContent = t("captureHeading");
       document.getElementById("checklistOptLabel").textContent = t("checklistOpt");
-      document.getElementById("captureBtn").textContent = t("captureBtn");
+
+      const singleOpen = getSingleSelectedOpenTodo();
+      const isAppendMode = Boolean(singleOpen) && !appState.forceNewCapture;
+      document.getElementById("newCaptureControls").style.display = isAppendMode ? "none" : "flex";
+      const toggleBtn = document.getElementById("toggleAppendMode");
+      if (singleOpen) {
+        toggleBtn.style.display = "inline";
+        toggleBtn.textContent = isAppendMode ? t("switchToNew") : t("switchToAppend");
+      } else {
+        toggleBtn.style.display = "none";
+      }
+      document.getElementById("captureBtn").textContent = isAppendMode
+        ? t("captureAppend", singleOpen.title.slice(0, 14) + (singleOpen.title.length > 14 ? "…" : ""))
+        : t("captureNew");
 
       const schedSelect = document.getElementById("captureSchedule");
       const curSched = schedSelect.value || "inbox";
@@ -790,88 +795,84 @@
         <option value="inbox">${escapeHtml(t("schedInbox"))}</option>
         <option value="today">${escapeHtml(t("schedToday"))}</option>
         <option value="evening">${escapeHtml(t("schedEvening"))}</option>
+        <option value="someday">${escapeHtml(t("schedIdeas"))}</option>
         <option value="anytime">${escapeHtml(t("schedAnytime"))}</option>
       `;
       schedSelect.value = curSched;
 
       const projSelect = document.getElementById("captureProject");
-      const currentProj = projSelect.value;
+      const curProj = projSelect.value;
       projSelect.innerHTML = `<option value="">${escapeHtml(t("noProject"))}</option>` +
-        appState.projects
-          .map((p) => `<option value="${escapeHtml(p.title)}">${escapeHtml(p.title)}</option>`)
-          .join("");
-      if (currentProj) projSelect.value = currentProj;
+        appState.projects.map((p) => `<option value="${escapeHtml(p.title)}">${escapeHtml(p.title)}</option>`).join("");
+      if (curProj) projSelect.value = curProj;
 
-      document.getElementById("tabToday").textContent = `${t("tabToday")} (${appState.counts.today})`;
-      document.getElementById("tabInbox").textContent = `${t("tabInbox")} (${appState.counts.inbox})`;
-      document.getElementById("tabUpcoming").textContent = `${t("tabUpcoming")} (${appState.counts.upcoming})`;
-      document.getElementById("tabAll").textContent = `${t("tabAll")} (${appState.counts.all})`;
+      document.getElementById("tabToday").textContent = `${t("tabToday")} ${appState.counts.today}`;
+      document.getElementById("tabInbox").textContent = `${t("tabInbox")} ${appState.counts.inbox}`;
+      document.getElementById("tabIdeas").textContent = `${t("tabIdeas")} ${appState.counts.ideas}`;
+      document.getElementById("tabUpcoming").textContent = `${t("tabUpcoming")} ${appState.counts.upcoming}`;
+      document.getElementById("tabLogbook").textContent = `${t("tabLogbook")} ${appState.counts.logbook}`;
 
       for (const btn of document.querySelectorAll(".tab")) {
         btn.classList.toggle("active", btn.dataset.tab === appState.activeTab);
       }
 
-      document.getElementById("quickInput").placeholder = t("quickPlaceholder");
+      document.getElementById("filterInput").placeholder = t("filterPlaceholder");
       document.getElementById("quickAddBtn").textContent = t("quickAdd");
-      document.getElementById("selectionHint").textContent = t("selectionHint");
+      document.getElementById("quickAddBtn").style.display = appState.activeTab === "logbook" ? "none" : "";
+      document.getElementById("selectionHint").textContent =
+        appState.activeTab === "logbook" ? t("logbookHint") : t("selectionHint");
       document.getElementById("clearSelBtn").textContent = t("clearSel");
       document.getElementById("onlySelectedHint").textContent = t("onlySelected");
-      document.getElementById("attachBtn").textContent = t("attachBtn");
-      document.getElementById("planBtn").textContent = t("planBtn");
 
       const list = filteredTodos();
       const container = document.getElementById("todoList");
+      const isLog = appState.activeTab === "logbook";
 
       if (list.length === 0) {
         container.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyList"))}</div>`;
       } else {
-        container.innerHTML = list
-          .map((item) => {
-            const isSelected = appState.selectedIds.has(item.id);
-            const isExpanded = appState.expandedIds.has(item.id);
-            const subDone = item.checklist.filter((c) => c.isCompleted).length;
-            const subTotal = item.checklist.length;
-            const hasDetail = Boolean(item.notes) || subTotal > 0;
+        container.innerHTML = list.map((item) => {
+          const isSelected = appState.selectedIds.has(item.id);
+          const isExpanded = appState.expandedIds.has(item.id);
+          const subDone = item.checklist.filter((c) => c.isCompleted).length;
+          const subTotal = item.checklist.length;
+          const hasDetail = Boolean(item.notes) || subTotal > 0;
 
-            return `
-              <div class="todo-card ${isSelected ? "selected" : ""}" data-id="${escapeHtml(item.id)}">
-                <div class="todo-main">
-                  <input type="checkbox" class="pick-box" data-action="select" data-id="${escapeHtml(item.id)}" ${isSelected ? "checked" : ""} />
-                  <div class="todo-body" data-action="expand" data-id="${escapeHtml(item.id)}">
-                    <div class="todo-title-row">
-                      ${item.dailyFocus ? `<span class="badge focus">${escapeHtml(t("focusBadge"))}</span>` : ""}
-                      <span class="todo-title">${escapeHtml(item.title)}</span>
-                    </div>
-                    <div class="todo-meta">
-                      ${item.projectTitle ? `<span>📁 ${escapeHtml(item.projectTitle)}</span>` : ""}
-                      ${subTotal > 0 ? `<span>☑️ ${subDone}/${subTotal}</span>` : ""}
-                      ${item.notes ? `<span>${escapeHtml(t("hasMemo"))}</span>` : ""}
-                      ${item.deadline ? `<span>${escapeHtml(t("duePrefix") + formatShortDate(item.deadline))}</span>` : ""}
-                      ${item.tags.map((tag) => `<span class="badge">#${escapeHtml(tag)}</span>`).join("")}
-                    </div>
+          return `
+            <div class="todo-card ${isSelected ? "selected" : ""}" data-id="${escapeHtml(item.id)}">
+              <div class="todo-main">
+                <input type="checkbox" class="pick-box" data-action="select" data-id="${escapeHtml(item.id)}" ${isSelected ? "checked" : ""} />
+                <div class="todo-body" data-action="expand" data-id="${escapeHtml(item.id)}">
+                  <div class="todo-title-row">
+                    ${item.dailyFocus && !isLog ? `<span class="badge focus">${escapeHtml(t("focusBadge"))}</span>` : ""}
+                    <span class="todo-title ${isLog ? "done-text" : ""}">${escapeHtml(item.title)}</span>
                   </div>
-                  <button class="complete-btn" data-action="complete-todo" data-id="${escapeHtml(item.id)}">${escapeHtml(t("doneBtn"))}</button>
+                  <div class="todo-meta">
+                    ${item.projectTitle ? `<span>📁${escapeHtml(item.projectTitle)}</span>` : ""}
+                    ${subTotal > 0 ? `<span>☑️${subDone}/${subTotal}</span>` : ""}
+                    ${item.notes ? `<span>${escapeHtml(t("hasMemo"))}</span>` : ""}
+                    ${item.recurrence ? `<span>🔁${escapeHtml(item.recurrence)}</span>` : ""}
+                    ${item.deadline ? `<span>${escapeHtml(t("duePrefix") + formatShortDate(item.deadline))}</span>` : ""}
+                    ${isLog && item.completedAt ? `<span>✓ ${formatShortDate(item.completedAt)}</span>` : ""}
+                    ${item.tags.map((tag) => `<span class="badge">#${escapeHtml(tag)}</span>`).join("")}
+                  </div>
                 </div>
-                ${
-                  isExpanded && hasDetail
-                    ? `<div class="todo-detail">
-                        ${item.notes ? `<div class="notes-box">${escapeHtml(item.notes)}</div>` : ""}
-                        ${item.checklist
-                          .map(
-                            (c) => `
-                            <div class="sub-item ${c.isCompleted ? "done" : ""}" data-action="toggle-sub" data-id="${escapeHtml(item.id)}" data-sub="${escapeHtml(c.id)}">
-                              <span>${c.isCompleted ? "☑" : "☐"}</span>
-                              <span>${escapeHtml(c.title)}</span>
-                            </div>`
-                          )
-                          .join("")}
-                      </div>`
-                    : ""
-                }
+                ${!isLog ? `<button class="complete-btn" data-action="complete-todo" data-id="${escapeHtml(item.id)}">${escapeHtml(t("doneBtn"))}</button>` : ""}
               </div>
-            `;
-          })
-          .join("");
+              ${
+                isExpanded && hasDetail
+                  ? `<div class="todo-detail">
+                      ${item.notes ? `<div class="notes-box">${escapeHtml(item.notes)}</div>` : ""}
+                      ${item.checklist.map((c) => `
+                        <div class="sub-item ${c.isCompleted ? "done" : ""}" data-action="toggle-sub" data-id="${escapeHtml(item.id)}" data-sub="${escapeHtml(c.id)}">
+                          <span>${c.isCompleted ? "☑" : "☐"}</span>
+                          <span>${escapeHtml(c.title)}</span>
+                        </div>`).join("")}
+                    </div>`
+                  : ""
+              }
+            </div>`;
+        }).join("");
       }
 
       const selCount = appState.selectedIds.size;
@@ -885,34 +886,53 @@
         bar.style.display = "none";
       }
 
+      // Contextual bottom buttons
+      document.getElementById("attachBtn").textContent = t("attachBtn");
+      const smartBtn = document.getElementById("smartBtn");
+      const planBtn = document.getElementById("planBtn");
+
+      if (isLog) {
+        smartBtn.style.display = "none";
+        planBtn.textContent = t("reportBtn");
+      } else if (appState.activeTab === "ideas") {
+        smartBtn.style.display = "";
+        smartBtn.textContent = t("incubateBtn");
+        planBtn.textContent = t("planBtn");
+      } else {
+        smartBtn.style.display = "";
+        smartBtn.textContent = t("refineBtn");
+        planBtn.textContent = t("planBtn");
+      }
+
       const canMessage = !hostCapabilities || hostCapabilities.message !== undefined || Object.keys(hostCapabilities).length === 0;
       const canContext = !hostCapabilities || hostCapabilities.updateModelContext !== undefined || Object.keys(hostCapabilities).length === 0;
       document.getElementById("captureBtn").disabled = !canMessage;
-      document.getElementById("planBtn").style.display = canMessage ? "" : "none";
+      planBtn.style.display = canMessage ? "" : "none";
+      if (!canMessage) smartBtn.style.display = "none";
       document.getElementById("attachBtn").style.display = canContext ? "" : "none";
     }
 
-    function formatSelectedTodosBlock() {
-      const chosen = appState.todos.filter((item) => appState.selectedIds.has(item.id));
+    function formatSelectedItemsBlock() {
+      const pool = getAllVisiblePool();
+      const chosen = pool.filter((x) => appState.selectedIds.has(x.id));
       const isZh = appState.lang === "zh";
-      return chosen
-        .map((item, i) => {
-          const lines = [`${i + 1}. **${item.title}** (todoId: \`${item.id}\`)`];
-          if (item.projectTitle) lines.push(`   - ${isZh ? "所属项目" : "Project"}: ${item.projectTitle}`);
-          if (item.dailyFocus) lines.push(`   - ${isZh ? "优先级：今日聚焦" : "Priority: Daily Focus"}`);
-          if (item.deadline) lines.push(`   - ${isZh ? "截止日期" : "Deadline"}: ${formatShortDate(item.deadline)}`);
-          if (item.notes) lines.push(`   - ${isZh ? "备忘背景" : "Notes"}: ${item.notes.replace(/\n/g, "\n     ")}`);
-          if (item.checklist.length > 0) {
-            lines.push(`   - ${isZh ? "子步骤清单" : "Checklist"}:`);
-            for (const c of item.checklist) {
-              lines.push(`     - [${c.isCompleted ? "x" : " "}] ${c.title}`);
-            }
-          }
-          return lines.join("\n");
-        })
-        .join("\n\n");
+      return chosen.map((item, i) => {
+        const lines = [`${i + 1}. **${item.title}** (todoId: \`${item.id}\`)`];
+        if (item.projectTitle) lines.push(`   - ${isZh ? "项目" : "Project"}: ${item.projectTitle}`);
+        if (item.dailyFocus) lines.push(`   - ${isZh ? "优先级：今日聚焦" : "Priority: Daily Focus"}`);
+        if (item.deadline) lines.push(`   - DDL: ${item.deadline.slice(0, 10)}`);
+        if (item.recurrence) lines.push(`   - ${isZh ? "重复" : "Recurrence"}: ${item.recurrence}`);
+        if (item.tags.length > 0) lines.push(`   - ${isZh ? "标签" : "Tags"}: ${item.tags.join(", ")}`);
+        if (item.notes) lines.push(`   - ${isZh ? "备忘" : "Notes"}: ${item.notes.replace(/\n/g, "\n     ")}`);
+        if (item.checklist.length > 0) {
+          lines.push(`   - Checklist:`);
+          for (const c of item.checklist) lines.push(`     - [${c.isCompleted ? "x" : " "}] ${c.title}`);
+        }
+        return lines.join("\n");
+      }).join("\n\n");
     }
 
+    // Event bindings
     document.getElementById("langBtn").addEventListener("click", () => {
       appState._userToggledLang = true;
       appState.lang = appState.lang === "zh" ? "en" : "zh";
@@ -924,22 +944,37 @@
       showToast(t("toastRefreshed"));
     });
 
+    document.getElementById("toggleAppendMode").addEventListener("click", () => {
+      appState.forceNewCapture = !appState.forceNewCapture;
+      renderAll();
+    });
+
     for (const tabBtn of document.querySelectorAll(".tab")) {
       tabBtn.addEventListener("click", () => {
         appState.activeTab = tabBtn.dataset.tab;
+        appState.selectedIds.clear();
+        appState.forceNewCapture = false;
         renderAll();
       });
     }
 
+    document.getElementById("filterInput").addEventListener("input", (e) => {
+      appState.filterQuery = e.target.value;
+      renderAll();
+    });
+
     document.getElementById("quickAddBtn").addEventListener("click", async () => {
-      const input = document.getElementById("quickInput");
+      const input = document.getElementById("filterInput");
       const title = input.value.trim();
       if (!title) return;
       input.value = "";
-      const sched = appState.activeTab === "inbox" ? "inbox" : "today";
+      appState.filterQuery = "";
+      const schedMap = { inbox: "inbox", ideas: "someday" };
+      const sched = schedMap[appState.activeTab] || "today";
       const data = await callAppTool("app_quick_add", { title, schedule: sched });
       if (data) {
         appState.todos = data.todos || [];
+        appState.logbook = data.logbook || [];
         appState.projects = data.projects || [];
         appState.counts = data.counts || appState.counts;
         renderAll();
@@ -947,8 +982,10 @@
       }
     });
 
-    document.getElementById("quickInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("quickAddBtn").click();
+    document.getElementById("filterInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && appState.activeTab !== "logbook") {
+        document.getElementById("quickAddBtn").click();
+      }
     });
 
     document.getElementById("todoList").addEventListener("click", async (e) => {
@@ -960,22 +997,22 @@
       if (action === "select") {
         if (target.checked) appState.selectedIds.add(id);
         else appState.selectedIds.delete(id);
+        appState.forceNewCapture = false;
         renderAll();
         return;
       }
-
       if (action === "expand") {
         if (appState.expandedIds.has(id)) appState.expandedIds.delete(id);
         else appState.expandedIds.add(id);
         renderAll();
         return;
       }
-
       if (action === "complete-todo") {
         e.stopPropagation();
         const data = await callAppTool("app_toggle_todo", { todoId: id });
         if (data) {
           appState.todos = data.todos || [];
+          appState.logbook = data.logbook || [];
           appState.counts = data.counts || appState.counts;
           appState.selectedIds.delete(id);
           renderAll();
@@ -983,11 +1020,9 @@
         }
         return;
       }
-
       if (action === "toggle-sub") {
         e.stopPropagation();
-        const subId = target.dataset.sub;
-        const data = await callAppTool("app_toggle_todo", { todoId: id, checklistId: subId });
+        const data = await callAppTool("app_toggle_todo", { todoId: id, checklistId: target.dataset.sub });
         if (data) {
           appState.todos = data.todos || [];
           renderAll();
@@ -997,33 +1032,41 @@
 
     document.getElementById("clearSelBtn").addEventListener("click", async () => {
       appState.selectedIds.clear();
+      appState.forceNewCapture = false;
       renderAll();
       try { await rpcRequest("ui/update-model-context", { content: [] }); } catch {}
     });
 
+    // Top Capture Action: either Append to selected todo OR Save new memo
     document.getElementById("captureBtn").addEventListener("click", async () => {
-      const schedule = document.getElementById("captureSchedule").value;
-      const projectTitle = document.getElementById("captureProject").value;
+      const singleOpen = getSingleSelectedOpenTodo();
+      const isAppend = Boolean(singleOpen) && !appState.forceNewCapture;
       const wantChecklist = document.getElementById("captureChecklist").checked;
       const isZh = appState.lang === "zh";
 
-      const prompt = isZh
-        ? `请将你上一条回复的核心内容进行智能提炼（去除寒暄与冗余过渡，保留关键结论、命令或结构化要点写入 notes${
-            wantChecklist ? "，并拆解出动词开头的可执行子步骤写入 checklist" : ""
-          }），调用 bestday_save_memo 工具存入 Best Day（schedule="${schedule}"${
-            projectTitle ? `, projectTitle="${projectTitle}"` : ""
-          }）。`
-        : `Please distill the key conclusions, commands, and structured takeaways from your previous reply into concise Markdown notes${
-            wantChecklist ? " and extract actionable verb-first checklist items" : ""
-          }, then call bestday_save_memo to save it into Best Day (schedule="${schedule}"${
-            projectTitle ? `, projectTitle="${projectTitle}"` : ""
-          }).`;
+      let prompt;
+      if (isAppend) {
+        prompt = isZh
+          ? `请将你上一条回复的核心结论提炼为精炼的 Markdown 要点，调用 bestday_update_progress(todoId="${singleOpen.id}") 追加写入该待办「${singleOpen.title}」的备忘末尾（appendNotes）${wantChecklist ? "，如有新增可执行动作可一并填入 addChecklist" : ""}。`
+          : `Please distill the key takeaways from your last reply and call bestday_update_progress(todoId="${singleOpen.id}") to append them to "${singleOpen.title}" via appendNotes${wantChecklist ? " (and addChecklist for any new action items)" : ""}.`;
+      } else {
+        const schedule = document.getElementById("captureSchedule").value;
+        const projectTitle = document.getElementById("captureProject").value;
+        prompt = isZh
+          ? `请将你上一条回复的核心内容进行智能提炼（保留关键结论、命令或结构化要点写入 notes${
+              wantChecklist ? "，拆解可执行子步骤写入 checklist，如有明确截止日或计划日可填入 deadline/scheduledDate" : ""
+            }），调用 bestday_save_memo 存入 Best Day（schedule="${schedule}"${
+              projectTitle ? `, projectTitle="${projectTitle}"` : ""
+            }）。`
+          : `Please distill your previous reply into structured Markdown notes${
+              wantChecklist ? ", actionable checklist items, and any explicit deadline/scheduledDate" : ""
+            }, then call bestday_save_memo (schedule="${schedule}"${
+              projectTitle ? `, projectTitle="${projectTitle}"` : ""
+            }).`;
+      }
 
       try {
-        await rpcRequest("ui/message", {
-          role: "user",
-          content: [{ type: "text", text: prompt }],
-        });
+        await rpcRequest("ui/message", { role: "user", content: [{ type: "text", text: prompt }] });
         showToast(t("toastCapturing"));
         setTimeout(loadLocalState, 3500);
       } catch (err) {
@@ -1031,33 +1074,61 @@
       }
     });
 
+    // Bottom 1: Attach Context Pill
     document.getElementById("attachBtn").addEventListener("click", async () => {
       if (appState.selectedIds.size === 0) return;
-      const block = formatSelectedTodosBlock();
-      const header = appState.lang === "zh"
-        ? "[用户主动勾选导入的 Best Day 待办计划]"
-        : "[User-selected Best Day To-Dos]";
+      const block = formatSelectedItemsBlock();
+      const header = appState.lang === "zh" ? "[用户主动勾选导入的 Best Day 条目]" : "[User-selected Best Day items]";
       try {
-        await rpcRequest("ui/update-model-context", {
-          content: [{ type: "text", text: `${header}\n${block}` }],
-        });
+        await rpcRequest("ui/update-model-context", { content: [{ type: "text", text: `${header}\n${block}` }] });
         showToast(t("toastAttached", appState.selectedIds.size));
       } catch (err) {
         showToast(t("errSend") + err.message);
       }
     });
 
+    // Bottom 2: Smart Action (Ideas -> Incubate Project | Active -> Refine OCR/Voice Draft)
+    document.getElementById("smartBtn").addEventListener("click", async () => {
+      if (appState.selectedIds.size === 0) return;
+      const block = formatSelectedItemsBlock();
+      const isZh = appState.lang === "zh";
+      let prompt;
+      if (appState.activeTab === "ideas") {
+        prompt = isZh
+          ? `请帮我把以下 Best Day「灵感」孵化成可落地的项目计划：整理项目目标、按阶段拆分为分组（Heading）与可执行待办（含子步骤与合理排期），调用 bestday_create_project_plan 一键写入 Best Day（传入 sourceIdeaTodoId 归档原灵感）：\n\n${block}`
+          : `Please incubate the following Best Day Idea(s) into a structured project plan with sections (Headings), actionable to-dos, and checklists, then call bestday_create_project_plan (passing sourceIdeaTodoId to archive the source idea):\n\n${block}`;
+      } else {
+        prompt = isZh
+          ? `以下是我从 Best Day 导入的原始速记/识图/语音草稿，请帮我清洗去噪、提炼清晰标题与结构化备忘、拆解可执行子步骤（并识别隐含的 DDL 或重复周期），然后调用 bestday_update_progress（使用 refineTitle / refineNotes / addChecklist）原地精修：\n\n${block}`
+          : `Please clean up and structure the following raw Best Day capture/OCR/voice draft(s) — refine title and notes, extract checklist items and any implied deadline/recurrence — then call bestday_update_progress (using refineTitle / refineNotes / addChecklist) in place:\n\n${block}`;
+      }
+      try {
+        await rpcRequest("ui/message", { role: "user", content: [{ type: "text", text: prompt }] });
+        appState.selectedIds.clear();
+        renderAll();
+        showToast(t("toastDispatched"));
+      } catch (err) {
+        showToast(t("errSend") + err.message);
+      }
+    });
+
+    // Bottom 3: Plan & Run OR Polish Report (in Logbook)
     document.getElementById("planBtn").addEventListener("click", async () => {
       if (appState.selectedIds.size === 0) return;
-      const block = formatSelectedTodosBlock();
-      const prompt = appState.lang === "zh"
-        ? `我从 Best Day 导入了以下待办计划，请结合当前工作区情况帮我安排工作步骤并推进执行（完成阶段性子步骤后可通过 bestday_update_progress 同步勾选对应子项并追加产出记录，主待办请留给我验收确认）：\n\n${block}`
-        : `I imported the following to-dos from Best Day. Please organize an execution plan based on the current workspace and carry out the steps (use bestday_update_progress to check off finished checklist items and append output notes, leaving the main to-do open for my final review):\n\n${block}`;
+      const block = formatSelectedItemsBlock();
+      const isZh = appState.lang === "zh";
+      let prompt;
+      if (appState.activeTab === "logbook") {
+        prompt = isZh
+          ? `以下是我主动从 Best Day「日志」勾选的已完成事项，请帮我润色成一份结构清晰、突出核心产出与推进结果的工作日报/周报：\n\n${block}`
+          : `Here are the completed Best Day items I selected from my Logbook. Please polish them into a crisp, outcome-focused daily/weekly report:\n\n${block}`;
+      } else {
+        prompt = isZh
+          ? `我从 Best Day 导入了以下待办，请结合当前工作区帮我安排执行步骤并推进落地（若含「等待回复/跟进」可帮我起草跟进文案；若含紧迫 DDL 可按天拆解；完成后用 bestday_update_progress 勾选子步骤并追加产出记录，主待办留给我验收）：\n\n${block}`
+          : `I imported the following to-dos from Best Day. Please organize an execution plan based on the current workspace and carry out the steps (use bestday_update_progress to check off finished checklist items and append output notes, leaving the main to-do for my review):\n\n${block}`;
+      }
       try {
-        await rpcRequest("ui/message", {
-          role: "user",
-          content: [{ type: "text", text: prompt }],
-        });
+        await rpcRequest("ui/message", { role: "user", content: [{ type: "text", text: prompt }] });
         appState.selectedIds.clear();
         renderAll();
         showToast(t("toastDispatched"));
@@ -1076,7 +1147,7 @@
       try {
         const initRes = await rpcRequest("ui/initialize", {
           protocolVersion: "2026-01-26",
-          appInfo: { name: "Best Day", version: "1.0.0" },
+          appInfo: { name: "Best Day", version: "1.2.0" },
           appCapabilities: {},
         });
         if (initRes) {
