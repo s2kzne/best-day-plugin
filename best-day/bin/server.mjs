@@ -22,6 +22,7 @@ const __dirname = path.dirname(__filename);
 
 const APP_URI = "ui://best-day/app.html";
 const UI_HTML_PATH = path.resolve(__dirname, "../ui/app.html");
+const ALLOW_SCOPED_READ = process.argv.includes("--allow-scoped-read");
 
 function getStorePath() {
   if (process.env.BESTDAY_STORE_PATH) {
@@ -535,6 +536,77 @@ const TOOLS = [
   },
 ];
 
+const SCOPED_READ_TOOL = {
+  name: "bestday_list_scoped_todos",
+  title: "按范围读取 Best Day 待办（CLI 可选开启）",
+  description:
+    "仅在用户显式启用 --allow-scoped-read 时可用：按指定列表（today/inbox/upcoming）或指定项目名返回未完成待办，用于终端 CLI 类 Agent（如 Claude Code / Codex / dsh）。",
+  inputSchema: {
+    type: "object",
+    properties: {
+      scope: {
+        type: "string",
+        enum: ["today", "inbox", "upcoming"],
+        description: "限定读取范围：today（今天）、inbox（收件箱）或 upcoming（计划）",
+      },
+      projectTitle: {
+        type: "string",
+        description: "可选：仅读取指定项目名称下的待办",
+      },
+      includeNotes: {
+        type: "boolean",
+        description: "可选：是否包含备忘正文（默认 false，仅返回标题与子步骤以减少隐私暴露）",
+      },
+    },
+    additionalProperties: false,
+  },
+};
+
+const ACTIVE_TOOLS = ALLOW_SCOPED_READ
+  ? [...TOOLS.slice(0, 3), SCOPED_READ_TOOL, ...TOOLS.slice(3)]
+  : TOOLS;
+
+function handleScopedRead(args = {}) {
+  const data = buildPanelPayload();
+  const scope = args.scope || "today";
+  const projFilter = args.projectTitle
+    ? String(args.projectTitle).trim().toLowerCase()
+    : null;
+  const includeNotes = Boolean(args.includeNotes);
+
+  let items = data.todos;
+  if (projFilter) {
+    items = items.filter(
+      (t) => t.projectTitle && t.projectTitle.toLowerCase() === projFilter
+    );
+  } else if (scope === "today") {
+    items = items.filter((t) => t.isToday);
+  } else if (scope === "inbox") {
+    items = items.filter((t) => t.schedule === "inbox" && !t.projectId);
+  } else if (scope === "upcoming") {
+    items = items.filter((t) => t.isUpcoming);
+  }
+
+  const sanitized = items.slice(0, 30).map((t) => ({
+    todoId: t.id,
+    title: t.title,
+    dailyFocus: t.dailyFocus,
+    projectTitle: t.projectTitle,
+    deadline: t.deadline,
+    checklist: t.checklist.map((c) => ({
+      title: c.title,
+      isCompleted: c.isCompleted,
+    })),
+    ...(includeNotes && t.notes ? { notes: t.notes } : {}),
+  }));
+
+  return {
+    scope: projFilter ? `project:${args.projectTitle}` : scope,
+    count: sanitized.length,
+    todos: sanitized,
+  };
+}
+
 // MARK: - JSON-RPC 2.0 Stdio Loop
 
 function send(message) {
@@ -569,7 +641,7 @@ function handleRequest(msg) {
           },
           serverInfo: {
             name: "best-day",
-            version: "1.0.0",
+            version: "1.1.0",
           },
         });
         return;
@@ -581,7 +653,7 @@ function handleRequest(msg) {
       }
 
       case "tools/list": {
-        sendResult(id, { tools: TOOLS });
+        sendResult(id, { tools: ACTIVE_TOOLS });
         return;
       }
 
@@ -662,6 +734,23 @@ function handleRequest(msg) {
           const out = handleUpdateProgress(args);
           sendResult(id, {
             content: [{ type: "text", text: out.summaryText }],
+            structuredContent: out,
+          });
+          return;
+        }
+
+        if (name === "bestday_list_scoped_todos") {
+          if (!ALLOW_SCOPED_READ) {
+            sendError(
+              id,
+              -32601,
+              "Scoped read is disabled by default for privacy. Start server with --allow-scoped-read to opt in."
+            );
+            return;
+          }
+          const out = handleScopedRead(args);
+          sendResult(id, {
+            content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
             structuredContent: out,
           });
           return;

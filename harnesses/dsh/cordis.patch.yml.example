@@ -1,0 +1,15 @@
+# DeepSeek Harness (dsh) — cordis.patch.yml snippet
+# Add this block to $DSH_HOME/profiles/<your-profile>/cordis.patch.yml
+# (Default install path after running: bash install.sh --target dsh)
+
+- insert:
+    - id: mcp-best-day
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: best-day
+        transport: stdio
+        command: node
+        args:
+          - ~/.local/share/best-day-plugin/best-day/bin/server.mjs
+          # Optional: uncomment below to allow opt-in scoped reads in CLI-only mode
+          # - --allow-scoped-read

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "best-day": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/best-day/bin/server.mjs"]
+    }
+  }
+}

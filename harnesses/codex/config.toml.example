@@ -1,0 +1,7 @@
+# OpenAI Codex CLI — ~/.codex/config.toml snippet
+# (Default install path after running: bash install.sh --target codex)
+
+[mcp_servers.best-day]
+command = "node"
+args = ["~/.local/share/best-day-plugin/best-day/bin/server.mjs"]
+# Optional: use ["/path/to/server.mjs", "--allow-scoped-read"] to enable opt-in scoped reads in CLI mode

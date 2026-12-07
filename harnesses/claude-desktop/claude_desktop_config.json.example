@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "best-day": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/.local/share/best-day-plugin/best-day/bin/server.mjs"
+      ]
+    }
+  }
+}

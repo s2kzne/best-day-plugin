@@ -16,12 +16,15 @@ cp "$ROOT_DIR/README.md" "$STAGE_DIR/README.md"
 cp "$ROOT_DIR/LICENSE" "$STAGE_DIR/LICENSE"
 cp "$ROOT_DIR/install.sh" "$STAGE_DIR/install.sh"
 cp "$ROOT_DIR/uninstall.sh" "$STAGE_DIR/uninstall.sh"
+cp "$ROOT_DIR/.mcp.json" "$STAGE_DIR/.mcp.json"
+cp -R "$ROOT_DIR/.claude-plugin" "$STAGE_DIR/.claude-plugin"
+cp -R "$ROOT_DIR/harnesses" "$STAGE_DIR/harnesses"
 cp -R "$ROOT_DIR/best-day" "$STAGE_DIR/best-day"
 
 # Strip any macOS extended attributes / .DS_Store files for clean public distribution
 find "$STAGE_DIR" -name ".DS_Store" -delete
 xattr -cr "$STAGE_DIR" 2>/dev/null || true
-chmod +x "$STAGE_DIR/install.sh" "$STAGE_DIR/uninstall.sh" "$STAGE_DIR/best-day/bin/server.mjs"
+chmod +x "$STAGE_DIR/install.sh" "$STAGE_DIR/uninstall.sh" "$STAGE_DIR/best-day/bin/server.mjs" "$STAGE_DIR/best-day/bin/pick.mjs"
 
 (
   cd "$DIST_DIR"

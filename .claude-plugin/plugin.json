@@ -1,0 +1,12 @@
+{
+  "name": "best-day",
+  "version": "1.1.0",
+  "description": "Privacy-first local-only Best Day plugin for summarizing replies into memos and planning selected to-dos (supports Antigravity, Claude, Codex, and dsh).",
+  "author": {
+    "name": "Best Day Contributors"
+  },
+  "homepage": "https://github.com/s2kzne/best-day-antigravity-plugin",
+  "repository": "https://github.com/s2kzne/best-day-antigravity-plugin",
+  "license": "MIT",
+  "skills": "./best-day/skills"
+}
