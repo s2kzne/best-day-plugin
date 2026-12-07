@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Day</title>
+  <style>
+    :root {
+      --bg-primary: var(--color-background-primary, #ffffff);
+      --bg-secondary: var(--color-background-secondary, #f6f8fa);
+      --bg-tertiary: var(--color-background-tertiary, #eef1f5);
+      --text-primary: var(--color-text-primary, #1c2026);
+      --text-secondary: var(--color-text-secondary, #5a6370);
+      --text-tertiary: var(--color-text-tertiary, #8b94a3);
+      --border-primary: var(--color-border-primary, #e3e7ed);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --gold: #f59e0b;
+      --success: #10b981;
+      --font: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: var(--color-background-primary, #16181d);
+      --bg-secondary: var(--color-background-secondary, #1f2229);
+      --bg-tertiary: var(--color-background-tertiary, #282c35);
+      --text-primary: var(--color-text-primary, #f1f3f7);
+      --text-secondary: var(--color-text-secondary, #a2aab8);
+      --text-tertiary: var(--color-text-tertiary, #6e7787);
+      --border-primary: var(--color-border-primary, #2d323d);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.45;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border-primary);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border-primary);
+      color: var(--text-secondary);
+      border-radius: 7px;
+      height: 26px;
+      min-width: 26px;
+      padding: 0 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .capture-card {
+      margin: 10px 12px 8px;
+      padding: 11px 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .capture-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .capture-controls {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-sm {
+      flex: 1;
+      min-width: 105px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .check-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 8px;
+    }
+
+    .btn-capture {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-capture:hover { opacity: 0.92; }
+    .btn-capture:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .toolbar {
+      padding: 4px 12px 8px;
+      border-bottom: 1px solid var(--border-primary);
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-secondary);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 550;
+      font-family: inherit;
+      padding: 4px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+    }
+
+    .quick-row { display: flex; gap: 6px; }
+
+    .input-sm {
+      flex: 1;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-sm:focus {
+      border-color: var(--accent);
+      background: var(--bg-primary);
+    }
+
+    .btn-sm {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 7px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover { background: var(--bg-tertiary); }
+
+    .list-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 14px;
+    }
+
+    .section-hint {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .todo-card {
+      border: 1px solid var(--border-primary);
+      background: var(--bg-primary);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .todo-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .todo-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pick-box {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .todo-title-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .todo-title {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .badge.focus {
+      background: rgba(245, 158, 11, 0.16);
+      color: #d97706;
+    }
+
+    .todo-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      flex-wrap: wrap;
+    }
+
+    .todo-detail {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-primary);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .notes-box {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg-secondary);
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .sub-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .sub-item.done span {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    .complete-btn {
+      background: transparent;
+      border: 1px solid var(--border-primary);
+      color: var(--text-tertiary);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .complete-btn:hover {
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-tertiary);
+      font-size: 12px;
+    }
+
+    .dispatch-bar {
+      border-top: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      padding: 10px 12px;
+      flex-shrink: 0;
+    }
+
+    .dispatch-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .dispatch-btns { display: flex; gap: 7px; }
+
+    .btn-outline {
+      flex: 1;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { background: var(--bg-tertiary); }
+
+    .btn-primary {
+      flex: 1.35;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span class="brand-icon">✓</span>
+      <span>Best Day</span>
+      <span id="privacyBadge" class="privacy-pill">🔒 纯本地隐私</span>
+    </div>
+    <div class="header-actions">
+      <button id="langBtn" class="icon-btn" title="Switch Language / 切换语言">EN</button>
+      <button id="refreshBtn" class="icon-btn" title="Refresh / 刷新">↻</button>
+    </div>
+  </div>
+
+  <div class="capture-card">
+    <div class="capture-title" id="captureHeading">📝 将模型回复记入备忘</div>
+    <div class="capture-controls">
+      <select id="captureSchedule" class="select-sm"></select>
+      <select id="captureProject" class="select-sm"></select>
+    </div>
+    <label class="check-opt">
+      <input type="checkbox" id="captureChecklist" checked />
+      <span id="checklistOptLabel">同时从回复中提炼可执行子步骤 (Checklist)</span>
+    </label>
+    <button id="captureBtn" class="btn-capture">
+      ✨ 智能整理上一条回复 → 存入备忘
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-tab="today" id="tabToday"></button>
+      <button class="tab" data-tab="inbox" id="tabInbox"></button>
+      <button class="tab" data-tab="upcoming" id="tabUpcoming"></button>
+      <button class="tab" data-tab="all" id="tabAll"></button>
+    </div>
+    <div class="quick-row">
+      <input id="quickInput" class="input-sm" type="text" />
+      <button id="quickAddBtn" class="btn-sm"></button>
+    </div>
+  </div>
+
+  <div class="list-wrap">
+    <div class="section-hint">
+      <span id="selectionHint"></span>
+      <button id="clearSelBtn" class="link-btn" style="display:none;"></button>
+    </div>
+    <div id="todoList">
+      <div class="empty-state">...</div>
+    </div>
+  </div>
+
+  <div class="dispatch-bar" id="dispatchBar" style="display:none;">
+    <div class="dispatch-info">
+      <span id="selectedCountLabel"></span>
+      <span id="onlySelectedHint"></span>
+    </div>
+    <div class="dispatch-btns">
+      <button id="attachBtn" class="btn-outline"></button>
+      <button id="planBtn" class="btn-primary"></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const I18N = {
+      zh: {
+        privacyBadge: "🔒 纯本地隐私",
+        privacyTip: "所有待办仅在本地面板渲染；未勾选条目模型不可见",
+        langToggle: "EN",
+        captureHeading: "📝 将模型回复记入备忘",
+        schedInbox: "📥 存入收件箱",
+        schedToday: "☀️ 存入今天",
+        schedEvening: "🌙 存入今晚",
+        schedAnytime: "⚡️ 存入随时",
+        noProject: "不指定项目",
+        checklistOpt: "同时提炼可执行子步骤 (Checklist)",
+        captureBtn: "✨ 智能整理上一条回复 → 存入备忘",
+        tabToday: "☀️ 今天",
+        tabInbox: "📥 收件箱",
+        tabUpcoming: "🗓️ 计划",
+        tabAll: "🗂️ 全部",
+        quickPlaceholder: "快速新建本地待办（不经过 AI）...",
+        quickAdd: "添加",
+        selectionHint: "勾选待办交由 Agent 安排工作（未勾选项模型不可见）",
+        clearSel: "清空勾选",
+        emptyList: "当前列表暂无未完成待办",
+        focusBadge: "★ 今日聚焦",
+        hasMemo: "📝 含备忘",
+        duePrefix: "🚩 截止 ",
+        doneBtn: "完成",
+        selectedCount: (n) => `已勾选 ${n} 项待办`,
+        onlySelected: "仅发送所选条目",
+        attachBtn: "📎 挂载到输入框",
+        planBtn: "🚀 让 Agent 安排工作",
+        toastRefreshed: "已刷新本地 Best Day 数据",
+        toastAdded: "已添加到本地 Best Day",
+        toastCompleted: "已在 Best Day 中标记完成",
+        toastCapturing: "已请求 Agent 智能整理并存入备忘",
+        toastAttached: (n) => `已将 ${n} 项待办挂载至输入框`,
+        toastDispatched: "已交由 Agent 安排工作",
+        errLoad: "读取本地存储失败：",
+        errSend: "发送失败：",
+      },
+      en: {
+        privacyBadge: "🔒 Local & Private",
+        privacyTip: "Tasks stay local in this panel; unselected tasks are invisible to the AI model.",
+        langToggle: "中文",
+        captureHeading: "📝 Save Model Reply as Memo",
+        schedInbox: "📥 Save to Inbox",
+        schedToday: "☀️ Save to Today",
+        schedEvening: "🌙 Save to This Evening",
+        schedAnytime: "⚡️ Save to Anytime",
+        noProject: "No Project",
+        checklistOpt: "Also extract actionable Checklist items",
+        captureBtn: "✨ Summarize Last Reply → Best Day",
+        tabToday: "☀️ Today",
+        tabInbox: "📥 Inbox",
+        tabUpcoming: "🗓️ Upcoming",
+        tabAll: "🗂️ All",
+        quickPlaceholder: "Quick add local to-do (no AI)...",
+        quickAdd: "Add",
+        selectionHint: "Select to-dos for Agent planning (unselected items stay private)",
+        clearSel: "Clear",
+        emptyList: "No open to-dos in this view",
+        focusBadge: "★ Daily Focus",
+        hasMemo: "📝 Memo",
+        duePrefix: "🚩 Due ",
+        doneBtn: "Done",
+        selectedCount: (n) => `${n} to-do${n > 1 ? "s" : ""} selected`,
+        onlySelected: "Only selected items are shared",
+        attachBtn: "📎 Attach Context",
+        planBtn: "🚀 Plan & Run with Agent",
+        toastRefreshed: "Refreshed local Best Day data",
+        toastAdded: "Added to local Best Day",
+        toastCompleted: "Marked completed in Best Day",
+        toastCapturing: "Asked Agent to summarize & save memo",
+        toastAttached: (n) => `Attached ${n} item${n > 1 ? "s" : ""} to prompt`,
+        toastDispatched: "Sent to Agent for planning",
+        errLoad: "Failed to read local store: ",
+        errSend: "Failed to send: ",
+      },
+    };
+
+    const rpcPending = new Map();
+    let nextRpcId = 1;
+    let hostCapabilities = {};
+
+    let appState = {
+      lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en",
+      todos: [],
+      projects: [],
+      counts: { today: 0, inbox: 0, upcoming: 0, all: 0 },
+      activeTab: "today",
+      selectedIds: new Set(),
+      expandedIds: new Set(),
+    };
+
+    function t(key, ...args) {
+      const dict = I18N[appState.lang] || I18N.zh;
+      const val = dict[key];
+      return typeof val === "function" ? val(...args) : val || key;
+    }
+
+    function postToHost(payload) {
+      window.parent.postMessage(payload, "*");
+    }
+
+    function rpcRequest(method, params = {}) {
+      const id = nextRpcId++;
+      return new Promise((resolve, reject) => {
+        rpcPending.set(id, { resolve, reject });
+        postToHost({ jsonrpc: "2.0", id, method, params });
+      });
+    }
+
+    function rpcNotify(method, params = {}) {
+      postToHost({ jsonrpc: "2.0", method, params });
+    }
+
+    function applyHostContext(ctx) {
+      if (!ctx) return;
+      if (ctx.theme) {
+        document.documentElement.dataset.theme = ctx.theme;
+      }
+      if (ctx.locale && !appState._userToggledLang) {
+        appState.lang = String(ctx.locale).toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+      const vars = ctx.styles && ctx.styles.variables;
+      if (vars && typeof vars === "object") {
+        for (const [key, val] of Object.entries(vars)) {
+          if (typeof val === "string") {
+            document.documentElement.style.setProperty(key, val);
+          }
+        }
+      }
+    }
+
+    window.addEventListener("message", (event) => {
+      const msg = event.data;
+      if (!msg || msg.jsonrpc !== "2.0") return;
+
+      if (msg.id !== undefined && rpcPending.has(msg.id)) {
+        const { resolve, reject } = rpcPending.get(msg.id);
+        rpcPending.delete(msg.id);
+        if (msg.error) {
+          reject(new Error(msg.error.message || "RPC Error"));
+        } else {
+          resolve(msg.result);
+        }
+        return;
+      }
+
+      if (msg.method === "ping" && msg.id !== undefined) {
+        postToHost({ jsonrpc: "2.0", id: msg.id, result: {} });
+        return;
+      }
+      if (msg.method === "ui/resource-teardown" && msg.id !== undefined) {
+        postToHost({ jsonrpc: "2.0", id: msg.id, result: {} });
+        return;
+      }
+      if (
+        msg.method === "ui/notifications/host-context-changed" ||
+        msg.method === "ui/host-context-changed"
+      ) {
+        applyHostContext(msg.params);
+        renderAll();
+        return;
+      }
+      if (msg.method === "ui/notifications/tool-result") {
+        loadLocalState();
+      }
+    });
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    async function callAppTool(name, args = {}) {
+      const res = await rpcRequest("tools/call", { name, arguments: args });
+      return res && res.structuredContent ? res.structuredContent : null;
+    }
+
+    async function loadLocalState() {
+      try {
+        const data = await callAppTool("app_get_state", {});
+        if (!data) return;
+        appState.todos = data.todos || [];
+        appState.projects = data.projects || [];
+        appState.counts = data.counts || { today: 0, inbox: 0, upcoming: 0, all: 0 };
+
+        const validIds = new Set(appState.todos.map((item) => item.id));
+        for (const id of Array.from(appState.selectedIds)) {
+          if (!validIds.has(id)) appState.selectedIds.delete(id);
+        }
+
+        renderAll();
+      } catch (err) {
+        document.getElementById("todoList").innerHTML =
+          `<div class="empty-state">${escapeHtml(t("errLoad") + err.message)}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      if (appState.lang === "zh") {
+        return `${d.getMonth() + 1}月${d.getDate()}日`;
+      }
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    function filteredTodos() {
+      switch (appState.activeTab) {
+        case "today":
+          return appState.todos.filter((item) => item.isToday);
+        case "inbox":
+          return appState.todos.filter((item) => item.schedule === "inbox" && !item.projectId);
+        case "upcoming":
+          return appState.todos.filter((item) => item.isUpcoming);
+        default:
+          return appState.todos;
+      }
+    }
+
+    function renderAll() {
+      document.getElementById("privacyBadge").textContent = t("privacyBadge");
+      document.getElementById("privacyBadge").title = t("privacyTip");
+      document.getElementById("langBtn").textContent = t("langToggle");
+      document.getElementById("captureHeading").textContent = t("captureHeading");
+      document.getElementById("checklistOptLabel").textContent = t("checklistOpt");
+      document.getElementById("captureBtn").textContent = t("captureBtn");
+
+      const schedSelect = document.getElementById("captureSchedule");
+      const curSched = schedSelect.value || "inbox";
+      schedSelect.innerHTML = `
+        <option value="inbox">${escapeHtml(t("schedInbox"))}</option>
+        <option value="today">${escapeHtml(t("schedToday"))}</option>
+        <option value="evening">${escapeHtml(t("schedEvening"))}</option>
+        <option value="anytime">${escapeHtml(t("schedAnytime"))}</option>
+      `;
+      schedSelect.value = curSched;
+
+      const projSelect = document.getElementById("captureProject");
+      const currentProj = projSelect.value;
+      projSelect.innerHTML = `<option value="">${escapeHtml(t("noProject"))}</option>` +
+        appState.projects
+          .map((p) => `<option value="${escapeHtml(p.title)}">${escapeHtml(p.title)}</option>`)
+          .join("");
+      if (currentProj) projSelect.value = currentProj;
+
+      document.getElementById("tabToday").textContent = `${t("tabToday")} (${appState.counts.today})`;
+      document.getElementById("tabInbox").textContent = `${t("tabInbox")} (${appState.counts.inbox})`;
+      document.getElementById("tabUpcoming").textContent = `${t("tabUpcoming")} (${appState.counts.upcoming})`;
+      document.getElementById("tabAll").textContent = `${t("tabAll")} (${appState.counts.all})`;
+
+      for (const btn of document.querySelectorAll(".tab")) {
+        btn.classList.toggle("active", btn.dataset.tab === appState.activeTab);
+      }
+
+      document.getElementById("quickInput").placeholder = t("quickPlaceholder");
+      document.getElementById("quickAddBtn").textContent = t("quickAdd");
+      document.getElementById("selectionHint").textContent = t("selectionHint");
+      document.getElementById("clearSelBtn").textContent = t("clearSel");
+      document.getElementById("onlySelectedHint").textContent = t("onlySelected");
+      document.getElementById("attachBtn").textContent = t("attachBtn");
+      document.getElementById("planBtn").textContent = t("planBtn");
+
+      const list = filteredTodos();
+      const container = document.getElementById("todoList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyList"))}</div>`;
+      } else {
+        container.innerHTML = list
+          .map((item) => {
+            const isSelected = appState.selectedIds.has(item.id);
+            const isExpanded = appState.expandedIds.has(item.id);
+            const subDone = item.checklist.filter((c) => c.isCompleted).length;
+            const subTotal = item.checklist.length;
+            const hasDetail = Boolean(item.notes) || subTotal > 0;
+
+            return `
+              <div class="todo-card ${isSelected ? "selected" : ""}" data-id="${escapeHtml(item.id)}">
+                <div class="todo-main">
+                  <input type="checkbox" class="pick-box" data-action="select" data-id="${escapeHtml(item.id)}" ${isSelected ? "checked" : ""} />
+                  <div class="todo-body" data-action="expand" data-id="${escapeHtml(item.id)}">
+                    <div class="todo-title-row">
+                      ${item.dailyFocus ? `<span class="badge focus">${escapeHtml(t("focusBadge"))}</span>` : ""}
+                      <span class="todo-title">${escapeHtml(item.title)}</span>
+                    </div>
+                    <div class="todo-meta">
+                      ${item.projectTitle ? `<span>📁 ${escapeHtml(item.projectTitle)}</span>` : ""}
+                      ${subTotal > 0 ? `<span>☑️ ${subDone}/${subTotal}</span>` : ""}
+                      ${item.notes ? `<span>${escapeHtml(t("hasMemo"))}</span>` : ""}
+                      ${item.deadline ? `<span>${escapeHtml(t("duePrefix") + formatShortDate(item.deadline))}</span>` : ""}
+                      ${item.tags.map((tag) => `<span class="badge">#${escapeHtml(tag)}</span>`).join("")}
+                    </div>
+                  </div>
+                  <button class="complete-btn" data-action="complete-todo" data-id="${escapeHtml(item.id)}">${escapeHtml(t("doneBtn"))}</button>
+                </div>
+                ${
+                  isExpanded && hasDetail
+                    ? `<div class="todo-detail">
+                        ${item.notes ? `<div class="notes-box">${escapeHtml(item.notes)}</div>` : ""}
+                        ${item.checklist
+                          .map(
+                            (c) => `
+                            <div class="sub-item ${c.isCompleted ? "done" : ""}" data-action="toggle-sub" data-id="${escapeHtml(item.id)}" data-sub="${escapeHtml(c.id)}">
+                              <span>${c.isCompleted ? "☑" : "☐"}</span>
+                              <span>${escapeHtml(c.title)}</span>
+                            </div>`
+                          )
+                          .join("")}
+                      </div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const selCount = appState.selectedIds.size;
+      const bar = document.getElementById("dispatchBar");
+      document.getElementById("clearSelBtn").style.display = selCount > 0 ? "inline" : "none";
+
+      if (selCount > 0) {
+        bar.style.display = "block";
+        document.getElementById("selectedCountLabel").textContent = t("selectedCount", selCount);
+      } else {
+        bar.style.display = "none";
+      }
+
+      const canMessage = !hostCapabilities || hostCapabilities.message !== undefined || Object.keys(hostCapabilities).length === 0;
+      const canContext = !hostCapabilities || hostCapabilities.updateModelContext !== undefined || Object.keys(hostCapabilities).length === 0;
+      document.getElementById("captureBtn").disabled = !canMessage;
+      document.getElementById("planBtn").style.display = canMessage ? "" : "none";
+      document.getElementById("attachBtn").style.display = canContext ? "" : "none";
+    }
+
+    function formatSelectedTodosBlock() {
+      const chosen = appState.todos.filter((item) => appState.selectedIds.has(item.id));
+      const isZh = appState.lang === "zh";
+      return chosen
+        .map((item, i) => {
+          const lines = [`${i + 1}. **${item.title}** (todoId: \`${item.id}\`)`];
+          if (item.projectTitle) lines.push(`   - ${isZh ? "所属项目" : "Project"}: ${item.projectTitle}`);
+          if (item.dailyFocus) lines.push(`   - ${isZh ? "优先级：今日聚焦" : "Priority: Daily Focus"}`);
+          if (item.deadline) lines.push(`   - ${isZh ? "截止日期" : "Deadline"}: ${formatShortDate(item.deadline)}`);
+          if (item.notes) lines.push(`   - ${isZh ? "备忘背景" : "Notes"}: ${item.notes.replace(/\n/g, "\n     ")}`);
+          if (item.checklist.length > 0) {
+            lines.push(`   - ${isZh ? "子步骤清单" : "Checklist"}:`);
+            for (const c of item.checklist) {
+              lines.push(`     - [${c.isCompleted ? "x" : " "}] ${c.title}`);
+            }
+          }
+          return lines.join("\n");
+        })
+        .join("\n\n");
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      appState._userToggledLang = true;
+      appState.lang = appState.lang === "zh" ? "en" : "zh";
+      renderAll();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadLocalState();
+      showToast(t("toastRefreshed"));
+    });
+
+    for (const tabBtn of document.querySelectorAll(".tab")) {
+      tabBtn.addEventListener("click", () => {
+        appState.activeTab = tabBtn.dataset.tab;
+        renderAll();
+      });
+    }
+
+    document.getElementById("quickAddBtn").addEventListener("click", async () => {
+      const input = document.getElementById("quickInput");
+      const title = input.value.trim();
+      if (!title) return;
+      input.value = "";
+      const sched = appState.activeTab === "inbox" ? "inbox" : "today";
+      const data = await callAppTool("app_quick_add", { title, schedule: sched });
+      if (data) {
+        appState.todos = data.todos || [];
+        appState.projects = data.projects || [];
+        appState.counts = data.counts || appState.counts;
+        renderAll();
+        showToast(t("toastAdded"));
+      }
+    });
+
+    document.getElementById("quickInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("quickAddBtn").click();
+    });
+
+    document.getElementById("todoList").addEventListener("click", async (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+
+      if (action === "select") {
+        if (target.checked) appState.selectedIds.add(id);
+        else appState.selectedIds.delete(id);
+        renderAll();
+        return;
+      }
+
+      if (action === "expand") {
+        if (appState.expandedIds.has(id)) appState.expandedIds.delete(id);
+        else appState.expandedIds.add(id);
+        renderAll();
+        return;
+      }
+
+      if (action === "complete-todo") {
+        e.stopPropagation();
+        const data = await callAppTool("app_toggle_todo", { todoId: id });
+        if (data) {
+          appState.todos = data.todos || [];
+          appState.counts = data.counts || appState.counts;
+          appState.selectedIds.delete(id);
+          renderAll();
+          showToast(t("toastCompleted"));
+        }
+        return;
+      }
+
+      if (action === "toggle-sub") {
+        e.stopPropagation();
+        const subId = target.dataset.sub;
+        const data = await callAppTool("app_toggle_todo", { todoId: id, checklistId: subId });
+        if (data) {
+          appState.todos = data.todos || [];
+          renderAll();
+        }
+      }
+    });
+
+    document.getElementById("clearSelBtn").addEventListener("click", async () => {
+      appState.selectedIds.clear();
+      renderAll();
+      try { await rpcRequest("ui/update-model-context", { content: [] }); } catch {}
+    });
+
+    document.getElementById("captureBtn").addEventListener("click", async () => {
+      const schedule = document.getElementById("captureSchedule").value;
+      const projectTitle = document.getElementById("captureProject").value;
+      const wantChecklist = document.getElementById("captureChecklist").checked;
+      const isZh = appState.lang === "zh";
+
+      const prompt = isZh
+        ? `请将你上一条回复的核心内容进行智能提炼（去除寒暄与冗余过渡，保留关键结论、命令或结构化要点写入 notes${
+            wantChecklist ? "，并拆解出动词开头的可执行子步骤写入 checklist" : ""
+          }），调用 bestday_save_memo 工具存入 Best Day（schedule="${schedule}"${
+            projectTitle ? `, projectTitle="${projectTitle}"` : ""
+          }）。`
+        : `Please distill the key conclusions, commands, and structured takeaways from your previous reply into concise Markdown notes${
+            wantChecklist ? " and extract actionable verb-first checklist items" : ""
+          }, then call bestday_save_memo to save it into Best Day (schedule="${schedule}"${
+            projectTitle ? `, projectTitle="${projectTitle}"` : ""
+          }).`;
+
+      try {
+        await rpcRequest("ui/message", {
+          role: "user",
+          content: [{ type: "text", text: prompt }],
+        });
+        showToast(t("toastCapturing"));
+        setTimeout(loadLocalState, 3500);
+      } catch (err) {
+        showToast(t("errSend") + err.message);
+      }
+    });
+
+    document.getElementById("attachBtn").addEventListener("click", async () => {
+      if (appState.selectedIds.size === 0) return;
+      const block = formatSelectedTodosBlock();
+      const header = appState.lang === "zh"
+        ? "[用户主动勾选导入的 Best Day 待办计划]"
+        : "[User-selected Best Day To-Dos]";
+      try {
+        await rpcRequest("ui/update-model-context", {
+          content: [{ type: "text", text: `${header}\n${block}` }],
+        });
+        showToast(t("toastAttached", appState.selectedIds.size));
+      } catch (err) {
+        showToast(t("errSend") + err.message);
+      }
+    });
+
+    document.getElementById("planBtn").addEventListener("click", async () => {
+      if (appState.selectedIds.size === 0) return;
+      const block = formatSelectedTodosBlock();
+      const prompt = appState.lang === "zh"
+        ? `我从 Best Day 导入了以下待办计划，请结合当前工作区情况帮我安排工作步骤并推进执行（完成阶段性子步骤后可通过 bestday_update_progress 同步勾选对应子项并追加产出记录，主待办请留给我验收确认）：\n\n${block}`
+        : `I imported the following to-dos from Best Day. Please organize an execution plan based on the current workspace and carry out the steps (use bestday_update_progress to check off finished checklist items and append output notes, leaving the main to-do open for my final review):\n\n${block}`;
+      try {
+        await rpcRequest("ui/message", {
+          role: "user",
+          content: [{ type: "text", text: prompt }],
+        });
+        appState.selectedIds.clear();
+        renderAll();
+        showToast(t("toastDispatched"));
+      } catch (err) {
+        showToast(t("errSend") + err.message);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadLocalState();
+    });
+
+    renderAll();
+
+    (async function boot() {
+      try {
+        const initRes = await rpcRequest("ui/initialize", {
+          protocolVersion: "2026-01-26",
+          appInfo: { name: "Best Day", version: "1.0.0" },
+          appCapabilities: {},
+        });
+        if (initRes) {
+          hostCapabilities = initRes.hostCapabilities || {};
+          applyHostContext(initRes.hostContext);
+        }
+        rpcNotify("ui/notifications/initialized", {});
+      } catch {}
+      await loadLocalState();
+    })();
+  </script>
+</body>
+</html>

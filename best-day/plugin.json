@@ -1,0 +1,14 @@
+{
+  "name": "best-day",
+  "displayName": "Best Day",
+  "version": "1.0.0",
+  "description": "Best Day 纯本地隐私安全插件：一键将模型回复智能整理为备忘，或主动勾选指定待办交由 Agent 安排工作（未勾选待办绝不暴露给模型）。",
+  "homepage": "https://github.com/s2kzne/best-day-antigravity-plugin",
+  "repository": "https://github.com/s2kzne/best-day-antigravity-plugin",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Best Day 侧边面板",
+    "把刚才回复的核心内容智能整理存入 Best Day 备忘",
+    "按我勾选导入的 Best Day 待办安排接下来的工作步骤"
+  ]
+}
