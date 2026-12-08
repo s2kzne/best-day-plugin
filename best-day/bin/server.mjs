@@ -44,6 +44,42 @@ function toSwiftISO8601(date = new Date()) {
   return date.toISOString().replace(/\.\d{3}Z$/, "Z");
 }
 
+/**
+ * Strips Markdown formatting symbols (###, **, __, ~~, backticks, bullets, hr)
+ * so Best Day's plain-text notes stay clean and readable.
+ */
+function toPlainText(raw, singleLine = false) {
+  if (!raw) return "";
+  let s = String(raw).replace(/\r\n/g, "\n");
+  // Remove fenced code block markers
+  s = s.replace(/```[a-zA-Z0-9_-]*\n?/g, "");
+  // Convert markdown links [label](url) -> label (url) or label
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+    url.startsWith("http") ? `${label} (${url})` : label
+  );
+  // Strip heading prefixes (### Title -> Title)
+  s = s.replace(/^[ \t]*#{1,6}[ \t]+/gm, "");
+  // Strip blockquote prefixes (> text -> text)
+  s = s.replace(/^[ \t]*>[ \t]?/gm, "");
+  // Strip horizontal rules (---, ***, ___)
+  s = s.replace(/^[ \t]*([-*_]){3,}[ \t]*$/gm, "");
+  // Strip unordered bullet prefixes (- item, * item, + item -> item)
+  s = s.replace(/^([ \t]*)[-*+][ \t]+/gm, "$1");
+  // Strip bold / italic / strikethrough wrappers
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, "$1");
+  s = s.replace(/__([^_\n]+)__/g, "$1");
+  s = s.replace(/~~([^~\n]+)~~/g, "$1");
+  s = s.replace(/(^|[^\w])\*([^*\n]+)\*(?=[^\w]|$)/g, "$1$2");
+  // Strip inline code backticks
+  s = s.replace(/`([^`\n]+)`/g, "$1");
+  // Collapse excess blank lines
+  s = s.replace(/\n{3,}/g, "\n\n").trim();
+  if (singleLine) {
+    s = s.replace(/\s*\n+\s*/g, " ").trim();
+  }
+  return s;
+}
+
 function formatLocalYMD(iso) {
   if (!iso) return "";
   const d = new Date(iso);
@@ -358,12 +394,12 @@ function buildPanelPayload() {
 }
 
 function handleSaveMemo(args = {}) {
-  const title = String(args.title || "").trim();
+  const title = toPlainText(args.title || "", true);
   if (!title) {
     throw new Error("缺少待办/备忘标题 (title)。");
   }
 
-  const notes = String(args.notes || "").trim();
+  const notes = toPlainText(args.notes || "");
   const rawChecklist = Array.isArray(args.checklist) ? args.checklist : [];
   const validSchedules = new Set([
     "inbox",
@@ -400,7 +436,7 @@ function handleSaveMemo(args = {}) {
 
   const tagIds = resolveTagIds(store, args.tags);
   const checklist = rawChecklist
-    .map((item) => String(item || "").trim())
+    .map((item) => toPlainText(item || "", true))
     .filter(Boolean)
     .map((itemTitle) => ({
       id: newUUID(),
@@ -481,11 +517,11 @@ function handleUpdateProgress(args = {}) {
   let addedSubCount = 0;
 
   // Optional in-place refinement (for SmartCapture OCR/Voice draft cleanup when explicitly requested)
-  if (args.refineTitle && String(args.refineTitle).trim()) {
-    todo.title = String(args.refineTitle).trim();
+  if (args.refineTitle && toPlainText(args.refineTitle, true)) {
+    todo.title = toPlainText(args.refineTitle, true);
   }
-  if (typeof args.refineNotes === "string" && args.refineNotes.trim()) {
-    todo.notes = args.refineNotes.trim();
+  if (typeof args.refineNotes === "string" && toPlainText(args.refineNotes)) {
+    todo.notes = toPlainText(args.refineNotes);
   }
 
   // Optional metadata updates (DDL / scheduledDate / recurrence / tags)
@@ -516,7 +552,7 @@ function handleUpdateProgress(args = {}) {
       todo.checklist.map((c) => String(c.title || "").trim().toLowerCase())
     );
     for (const rawItem of args.addChecklist) {
-      const title = String(rawItem || "").trim();
+      const title = toPlainText(rawItem || "", true);
       if (!title || existingTitles.has(title.toLowerCase())) continue;
       todo.checklist.push({ id: newUUID(), title, isCompleted: false });
       existingTitles.add(title.toLowerCase());
@@ -548,13 +584,13 @@ function handleUpdateProgress(args = {}) {
   }
 
   // Append execution notes or reply summary non-destructively
-  if (args.appendNotes && String(args.appendNotes).trim()) {
-    const addition = String(args.appendNotes).trim();
+  if (args.appendNotes && toPlainText(args.appendNotes)) {
+    const addition = toPlainText(args.appendNotes);
     const stamp = new Date().toLocaleString("zh-CN", { hour12: false });
-    const block = `[Agent 记录 · ${stamp}]\n${addition}`;
+    const block = `Agent 记录（${stamp}）\n${addition}`;
     todo.notes =
       todo.notes && todo.notes.trim()
-        ? `${todo.notes.trim()}\n\n---\n${block}`
+        ? `${todo.notes.trim()}\n\n${block}`
         : block;
   }
 
@@ -580,7 +616,7 @@ function handleUpdateProgress(args = {}) {
 }
 
 function handleCreateProjectPlan(args = {}) {
-  const projectTitle = String(args.projectTitle || "").trim();
+  const projectTitle = toPlainText(args.projectTitle || "", true);
   if (!projectTitle) {
     throw new Error("缺少项目名称 (projectTitle)。");
   }
@@ -606,7 +642,7 @@ function handleCreateProjectPlan(args = {}) {
   const newProject = {
     id: newUUID(),
     title: projectTitle,
-    notes: String(args.notes || "").trim(),
+    notes: toPlainText(args.notes || ""),
     schedule: "anytime",
     tagIds: projTagIds,
     isCompleted: false,
@@ -624,7 +660,7 @@ function handleCreateProjectPlan(args = {}) {
 
   for (const sec of sections) {
     let headingId = undefined;
-    const hTitle = sec && sec.heading ? String(sec.heading).trim() : "";
+    const hTitle = sec && sec.heading ? toPlainText(sec.heading, true) : "";
     if (hTitle) {
       const h = {
         id: newUUID(),
@@ -640,7 +676,7 @@ function handleCreateProjectPlan(args = {}) {
 
     const todos = Array.isArray(sec?.todos) ? sec.todos : [];
     for (const rawTd of todos) {
-      const title = String(rawTd?.title || "").trim();
+      const title = toPlainText(rawTd?.title || "", true);
       if (!title) continue;
       const schedISO = parseDateInput(rawTd.scheduledDate);
       const ddlISO = parseDateInput(rawTd.deadline);
@@ -652,14 +688,14 @@ function handleCreateProjectPlan(args = {}) {
           : "anytime";
 
       const checklist = (Array.isArray(rawTd.checklist) ? rawTd.checklist : [])
-        .map((c) => String(c || "").trim())
+        .map((c) => toPlainText(c || "", true))
         .filter(Boolean)
         .map((cTitle) => ({ id: newUUID(), title: cTitle, isCompleted: false }));
 
       const td = {
         id: newUUID(),
         title,
-        notes: String(rawTd.notes || "").trim(),
+        notes: toPlainText(rawTd.notes || ""),
         checklist,
         schedule,
         projectId: newProject.id,
@@ -767,8 +803,8 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        title: { type: "string", description: "简明清晰的标题（建议 25 字以内）" },
-        notes: { type: "string", description: "结构化 Markdown 备忘要点" },
+        title: { type: "string", description: "简明清晰的纯文本标题（建议 25 字以内，不含 Markdown 符号）" },
+        notes: { type: "string", description: "干净的纯文本备忘正文（严禁使用 ###、**、反引号 `、- 等 Markdown 符号，直接自然分段）" },
         checklist: {
           type: "array",
           items: { type: "string" },

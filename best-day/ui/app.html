@@ -1047,20 +1047,20 @@
       let prompt;
       if (isAppend) {
         prompt = isZh
-          ? `请将你上一条回复的核心结论提炼为精炼的 Markdown 要点，调用 bestday_update_progress(todoId="${singleOpen.id}") 追加写入该待办「${singleOpen.title}」的备忘末尾（appendNotes）${wantChecklist ? "，如有新增可执行动作可一并填入 addChecklist" : ""}。`
-          : `Please distill the key takeaways from your last reply and call bestday_update_progress(todoId="${singleOpen.id}") to append them to "${singleOpen.title}" via appendNotes${wantChecklist ? " (and addChecklist for any new action items)" : ""}.`;
+          ? `请将你上一条回复的核心结论提炼为干净的纯文本要点（严禁包含 ###、**、反引号 \`、- 等 Markdown 符号，直接用自然换行分段），调用 bestday_update_progress(todoId="${singleOpen.id}") 追加写入该待办「${singleOpen.title}」的备忘末尾（appendNotes）${wantChecklist ? "，如有新增可执行动作可一并填入 addChecklist" : ""}。`
+          : `Please distill the key takeaways from your last reply into clean plain text (no Markdown symbols like ###, **, backticks, or - bullets) and call bestday_update_progress(todoId="${singleOpen.id}") to append them to "${singleOpen.title}" via appendNotes${wantChecklist ? " (and addChecklist for any new action items)" : ""}.`;
       } else {
         const schedule = document.getElementById("captureSchedule").value;
         const projectTitle = document.getElementById("captureProject").value;
         prompt = isZh
-          ? `请将你上一条回复的核心内容进行智能提炼（保留关键结论、命令或结构化要点写入 notes${
+          ? `请将你上一条回复的核心内容提炼为干净的纯文本备忘（严禁包含 ###、**、反引号 \`、- 等 Markdown 符号，直接用自然换行和编号分段写入 notes${
               wantChecklist ? "，拆解可执行子步骤写入 checklist，如有明确截止日或计划日可填入 deadline/scheduledDate" : ""
             }），调用 bestday_save_memo 存入 Best Day（schedule="${schedule}"${
               projectTitle ? `, projectTitle="${projectTitle}"` : ""
             }）。`
-          : `Please distill your previous reply into structured Markdown notes${
-              wantChecklist ? ", actionable checklist items, and any explicit deadline/scheduledDate" : ""
-            }, then call bestday_save_memo (schedule="${schedule}"${
+          : `Please distill your previous reply into clean plain-text notes (no Markdown symbols like ###, **, backticks, or - bullets${
+              wantChecklist ? "; also extract actionable checklist items and any explicit deadline/scheduledDate" : ""
+            }), then call bestday_save_memo (schedule="${schedule}"${
               projectTitle ? `, projectTitle="${projectTitle}"` : ""
             }).`;
       }

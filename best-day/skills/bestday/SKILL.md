@@ -17,7 +17,8 @@ description: 智能整理对话回复存入 Best Day 备忘/灵感，原地精�
 ## 二、 4 大高频互动场景
 
 1. **回复整理存入 / 追加备忘（`bestday_save_memo` / `bestday_update_progress`）**
-   - 提炼高信噪比 `title`（8～22 字）、结构化 Markdown `notes`、动词开头的 `checklist`。
+   - **纯文本格式要求**：Best Day 备忘为纯文本渲染，写入 `title`、`notes`、`checklist` 时**严禁使用 `###`、`**`、`__`、反引号 `` ` ``、`- `、`---` 等 Markdown 语法符号**，直接用自然换行、空格缩进与数字编号（`1. `、`2. `）排版。
+   - 提炼高信噪比 `title`（8～22 字）、清晰纯文本 `notes`、动词开头的 `checklist`。
    - 若内容包含具体排期、截止日期（DDL）或周期规律，一并写入 `scheduledDate`、`deadline`（`YYYY-MM-DD`）或 `recurrence`（`daily`/`weekly`/`biweekly`/`monthly`/`yearly`）。
    - 头脑风暴类构想可存入 `schedule: "someday"`（即 **💡 灵感 Ideas**）；连续讨论同一任务时，直接调用 `bestday_update_progress(todoId, appendNotes)` 追加到原待办。
 2. **识图 / 语音速记草稿原地精修（`bestday_update_progress`）**
